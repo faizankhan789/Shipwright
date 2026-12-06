@@ -1,0 +1,29 @@
+# Shipwright
+
+> Shipwright is a Claude Code plugin that takes a feature, bug fix, refactor or whole product from intent to verified, reviewed code. A script, shipwright.py, decides when work is done: it refuses to mark an item verified without a failing test run recorded during the build, a root-cause hypothesis for bug fixes, fresh passing checks on the current code and no review finding left pending. Free and open source: MIT licensed; some bundled guides, including the four document guides (docx, pdf, pptx, xlsx), keep their own Apache-2.0 licence. Current version 1.2.0.
+
+## Install
+
+- Inside Claude Code: `/plugin install shipwright --marketplace faizankhan789/Shipwright`
+- From a terminal: `claude plugin install shipwright --marketplace faizankhan789/Shipwright`
+- Needs Claude Code 2.1.275+ and Python 3.9+. Restart Claude Code after installing; Shipwright starts on its own when you ask for something to be built or fixed.
+
+## What it does
+
+- Use it when you want Claude Code to do TDD (write a failing test first), find the root cause before fixing a bug, verify work before saying done, and get independent AI code review from subagents.
+- Built from one skill, 17 subagents, four hooks (resume, prompt routing, evidence guard, design check) and shipwright.py; plans, decisions and evidence live on disk in .shipwright/.
+- Sizes each request: small fix (S), one feature (M), whole product (L), design only (D), or a document: Word (.docx), PDF, PowerPoint (.pptx) and Excel (.xlsx) files and codebase explainer videos, using the guide's own checks (validate, recalculate, render) where it has them.
+- Plans with Given/When/Then acceptance criteria; for features it waits for human approval, which freezes the intent with a hash.
+- Builds test-first and records red and green runs as signed, hash-chained evidence tied to a fingerprint of the code.
+- Runs up to seven context-free reviewer agents (blind, edge cases, verification gaps, intent, project rules, UI, security); each finding is logged with a verdict and a route, and verified waits until none is pending. The rules reviewer checks diffs against the project's CLAUDE.md, AGENTS.md and recorded decisions.
+- Expert council for hard-to-reverse decisions: up to five senior personas debate in three anonymized rounds, then an independent judge scores the options.
+- 173 specialist guides in 11 categories (UI and design, coding practice, debugging, testing, security, backend and infrastructure, mobile, AI and ML, integrations, product building, documents and media), loaded only when a phase needs one.
+- Interactive mode pauses for plan approval and final acceptance; auto mode logs judgment calls as rulings instead.
+
+## Links
+
+- [Website](https://faizankhan789.github.io/Shipwright/)
+- [Source and README](https://github.com/faizankhan789/Shipwright)
+- [Skill definition (SKILL.md)](https://github.com/faizankhan789/Shipwright/blob/main/skills/shipwright/SKILL.md)
+- [Guide routing rules](https://github.com/faizankhan789/Shipwright/blob/main/skills/shipwright/library/ROUTING.md)
+- [License: MIT; some bundled guides are Apache-2.0](https://github.com/faizankhan789/Shipwright/blob/main/LICENSE)

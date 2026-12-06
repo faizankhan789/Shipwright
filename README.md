@@ -13,11 +13,14 @@ A Claude Code plugin where a script, not a promise, decides when work is done.</
   <img alt="Guides" src="https://img.shields.io/badge/guides-173-22c55e">
   <img alt="Agents" src="https://img.shields.io/badge/agents-17-a855f7">
   <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-f59e0b">
-  <img alt="Platforms" src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-supported-64748b">
+  <img alt="Platforms: macOS and Linux tested, Windows engine and core workflow tested under Wine" src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-tested%20(Windows%3A%20under%20Wine)-64748b">
 </p>
+
+**Shipwright** is a free, open-source Claude Code plugin for test-driven development (TDD), root-cause debugging and independent AI code review. It packs one skill, 17 subagents, four hooks and 173 guides vendored from other Claude Code skills, and a script that refuses to mark work done until a failing test run, fresh passing checks and review verdicts are on record. Website: [faizankhan789.github.io/Shipwright](https://faizankhan789.github.io/Shipwright/)
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·
+  <a href="https://faizankhan789.github.io/Shipwright/">Website</a> ·
   <a href="#see-it-work">See it work</a> ·
   <a href="#how-work-flows">How work flows</a> ·
   <a href="#what-to-expect">What to expect</a> ·
@@ -387,7 +390,7 @@ These check that the plugin itself triggers, routes and gates correctly. They ar
 | Stays silent when it should | 40 of 40 |
 | Right guide chosen (model, index and shortlist) | 132 of 136 |
 | Every guide reachable by context | 173 of 173 |
-| Test suite | 107 tests pass on macOS and Linux |
+| Test suite | 108 tests pass on macOS and Linux |
 
 <details>
 <summary><b>Platform support</b></summary>
@@ -467,7 +470,7 @@ For `.tsx` and `.jsx` it checks what's on each element: inline styles, Tailwind 
 ```bash
 python3 tools/build_agents.py                            # regenerate agents after editing lenses or disciplines
 python3 skills/shipwright/scripts/shipwright.py catalog  # regenerate catalog.json and INDEX.md
-python3 -m unittest discover -s tests -v                 # 107 tests
+python3 -m unittest discover -s tests -v                 # 108 tests
 claude plugin validate .                                 # manifest check
 python3 evals/run_triggers.py --mode isolated            # live trigger test
 ```
@@ -477,7 +480,7 @@ agents/              generated agents
 hooks/               session, prompt, guard and design-check hooks
 skills/shipwright/   SKILL.md, phases, disciplines, lenses, council, templates, scripts, library
 evals/               labelled prompts and live tests
-docs/                DORA validation
+docs/                website (GitHub Pages) and DORA validation
 tests/               test suite
 ```
 

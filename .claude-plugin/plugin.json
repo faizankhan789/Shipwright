@@ -1,12 +1,19 @@
 {
   "name": "shipwright",
-  "description": "One package to take a feature, bug fix, refactor or whole product from intent to verified, reviewed code: sized workflow, plans and decisions on disk, script-enforced gates, test-first, root-cause debugging, parallel context-free review agents, and bundled UI and coding guides (art direction, design craft, UI polish, interface-design, motion, mobile, systematic debugging, TDD and more), plus Word, PDF, PowerPoint and Excel files and codebase explainer videos.",
+  "description": "Makes Claude Code prove work is done: sized plans, test-first builds (TDD), root-cause debugging, script-enforced gates, independent code review subagents, an expert council and 173 bundled guides, including Word, PDF, PowerPoint and Excel files and codebase explainer videos.",
   "version": "1.2.0",
   "author": {
     "name": "Faizan Khan"
   },
+  "homepage": "https://faizankhan789.github.io/Shipwright/",
+  "repository": "https://github.com/faizankhan789/Shipwright",
   "license": "MIT",
   "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "agent-skills",
+    "test-driven-development",
     "workflow",
     "tdd",
     "debugging",

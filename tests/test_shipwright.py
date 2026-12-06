@@ -1304,6 +1304,106 @@ class SkillStructureTest(unittest.TestCase):
         self.assertIn(f"badge/version-{plugin['version']}-", (REPO / "README.md").read_text())
         self.assertIn('src="assets/logo.png"', (REPO / "README.md").read_text())
 
+    def test_landing_site_metadata(self):
+        docs = REPO / "docs"
+        plugin = json.loads((REPO / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        version, site_url = plugin["version"], plugin["homepage"]
+        self.assertTrue(site_url.startswith("https://") and site_url.endswith("/"))
+        page = (docs / "index.html").read_text(encoding="utf-8")
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        llms = (docs / "llms.txt").read_text(encoding="utf-8")
+
+        def grab(pattern, text=page, flags=0):
+            m = re.search(pattern, text, flags)
+            self.assertIsNotNone(m, f"missing: {pattern}")
+            return m.group(1)
+
+        self.assertEqual(len(re.findall(r"<h1[\s>]", page)), 1)
+        title = grab(r"<title>([^<]+)</title>")
+        self.assertIn("Claude Code plugin", title)
+        self.assertLessEqual(len(title), 60)
+        desc = grab(r'<meta name="description" content="([^"]+)"')
+        self.assertTrue(70 <= len(desc) <= 160, f"description is {len(desc)} chars")
+        self.assertIn(f'<link rel="canonical" href="{site_url}">', page)
+        # every metadata URL in the head is absolute on the site
+        head = page.split("</head>")[0]
+        for url in re.findall(r'<link [^>]*href="([^"]+)"', head) + re.findall(r'<meta property="og:(?:url|image)" content="([^"]+)"', head):
+            self.assertTrue(url.startswith(site_url), url)
+        og = grab(r'<meta property="og:image" content="([^"]+)"')
+        self.assertEqual(grab(r'<meta name="twitter:image" content="([^"]+)"'), og)
+        png = (docs / og[len(site_url):]).read_bytes()
+        self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
+        size = (int.from_bytes(png[16:20], "big"), int.from_bytes(png[20:24], "big"))
+        self.assertEqual(size, (1280, 640))
+        self.assertEqual((int(grab(r'og:image:width" content="(\d+)"')), int(grab(r'og:image:height" content="(\d+)"'))), size)
+        self.assertIn('name="twitter:card" content="summary_large_image"', page)
+        ld = json.loads(grab(r'<script type="application/ld\+json">(.+?)</script>', flags=re.S))
+        self.assertEqual(ld["@type"], "SoftwareApplication")
+        self.assertEqual(ld["softwareVersion"], version)
+        self.assertEqual(ld["url"], site_url)
+        self.assertEqual(ld["codeRepository"], plugin["repository"])
+        # one description everywhere: the head, the structured data and social cards
+        self.assertEqual(ld["description"], desc)
+        self.assertNotIn("license", ld)  # MIT plus Apache-2.0 guides does not fit one licence URL
+        # visible facts follow the manifest and the README badges
+        self.assertIn(f"Version {version},", page)
+        self.assertIn(f"version {version}.", llms)
+        guides = grab(r"badge/guides-(\d+)-", readme)
+        agents = grab(r"badge/agents-(\d+)-", readme)
+        for text in (page, llms):
+            self.assertIn(f"{guides} specialist guides", text)
+            # the four bundled document guides stay Apache-2.0; public pages must not claim plain MIT for all of it
+            self.assertIn("Apache-2.0", text)
+        self.assertIn(f"{agents} internal agents", page)
+        self.assertIn(f"{guides} bundled guides", plugin["description"])
+        install = grab(r"## Install\n\n```text\n(/plugin install [^\n]+)\n```", readme)
+        self.assertIn(install, page)
+        # every copy button and every shown command is the README's command, so none can go stale alone
+        self.assertEqual(set(re.findall(r'data-copy="([^"]+)"', page)), {install})
+        shown_cmds = re.findall(r"<code>((?:claude |/)plugin install [^<]+)</code>", page)
+        self.assertGreaterEqual(len(shown_cmds), 2)
+        self.assertEqual(set(shown_cmds), {install, install.replace("/plugin", "claude plugin", 1)})
+        self.assertIn(install.replace("/plugin", "claude plugin", 1), llms)
+        # no third-party code or fonts; every local file the page uses exists
+        self.assertNotRegex(page, r'<script[^>]+src=|<link[^>]+href="https?://(?!faizankhan789)')
+        for ref in re.findall(r'(?:src|href)="([^"#:]+)"', page):
+            self.assertTrue((docs / ref).is_file(), ref)
+        for ref in re.findall(re.escape(plugin["repository"]) + r"/blob/main/([^)\s]+)", llms):
+            self.assertTrue((REPO / ref).exists(), ref)
+        # the approved intent ships robots.txt with the sitemap line; crawlers read it only at a host root, so on
+        # this project path it matters once a custom domain is set. The sitemap also goes to Search Console and
+        # Bing Webmaster by hand, and a hand-typed lastmod would only go stale
+        self.assertIn(f"Sitemap: {site_url}sitemap.xml", (docs / "robots.txt").read_text(encoding="utf-8"))
+        sitemap = (docs / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn(f"<loc>{site_url}</loc>", sitemap)
+        self.assertNotIn("<lastmod>", sitemap)
+        self.assertTrue(llms.startswith("# Shipwright\n"))
+        self.assertTrue((docs / ".nojekyll").is_file())
+        # IndexNow (Bing, Yandex, Naver, Seznam, Yep): one key file whose content is its own name
+        keys = [k for k in docs.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}", k.stem)]
+        self.assertEqual(len(keys), 1)
+        self.assertEqual(keys[0].read_text(encoding="utf-8"), keys[0].stem)
+        self.assertIn("## Install", readme)
+        intro = grab(r"\n(\*\*Shipwright\*\* is [^\n]+)\n", readme.split("## Install")[0])
+        for phrase in ("Claude Code plugin", "Claude Code skills", "test-driven development (TDD)", "code review", site_url):
+            self.assertIn(phrase, intro)
+        # search phrases sit where search engines weigh them, without stuffing
+        self.assertNotIn('name="keywords"', head)
+        headings = " ".join([title, desc] + re.findall(r"<h[12][^>]*>(.*?)</h[12]>", page, re.S))
+        for phrase in ("Claude Code plugin", "TDD", "code review", "subagents"):
+            self.assertRegex(headings, rf"\b{phrase}\b")
+        body = re.sub(r"<script.*?</script>", "", page.split("<body>")[1], flags=re.S)
+        for phrase in ("Claude Code plugin", "TDD", "AI code review", "subagents"):
+            self.assertLessEqual(len(re.findall(rf"\b{phrase}\b", body)), 4, phrase)
+        # FAQ structured data says exactly what the page shows
+        faq = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.+?)</script>', page, re.S)]
+        faq = next(b for b in faq if b["@type"] == "FAQPage")
+        shown = re.findall(r'<h3><span class="q">(.*?)</span></h3><div class="a" id="a\d+">(.*?)</div>', page)
+        self.assertEqual(len(shown), page.count('class="q"'))
+        self.assertEqual([(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]], shown)
+        # without JavaScript there are no dead controls: the script adds buttons and tab roles itself
+        self.assertNotRegex(page.split("<script>\n(function")[0], r'role="tab(?:panel)?"|<button class="q"')
+
     def test_document_guides_are_bundled_with_their_notices(self):
         lib = self.skill / "library" / "shipwright_documents"
         names = ["shipwright-docx", "shipwright-pdf", "shipwright-pptx", "shipwright-xlsx", "shipwright-codebase-flow-video"]
