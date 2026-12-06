@@ -16,7 +16,7 @@ A Claude Code plugin where a script, not a promise, decides when work is done.</
   <img alt="Platforms: macOS and Linux tested, Windows engine and core workflow tested under Wine" src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-tested%20(Windows%3A%20under%20Wine)-64748b">
 </p>
 
-**Shipwright** is a free, open-source Claude Code plugin for test-driven development (TDD), root-cause debugging and independent AI code review. It packs one skill, 17 subagents, four hooks and 173 guides vendored from other Claude Code skills, and a script that refuses to mark work done until a failing test run, fresh passing checks and review verdicts are on record. Website: [faizankhan789.github.io/Shipwright](https://faizankhan789.github.io/Shipwright/)
+**Shipwright** is a free, open-source Claude Code plugin for test-driven development (TDD), root-cause debugging and independent AI code review. It packs one skill, 17 subagents, four hooks and 173 guides vendored from other Claude Code skills, and a script that refuses to mark work done until the evidence is on record: a failing test run for features and bug fixes, fresh passing checks, and a verdict on every logged review finding. Website: [faizankhan789.github.io/Shipwright](https://faizankhan789.github.io/Shipwright/)
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·

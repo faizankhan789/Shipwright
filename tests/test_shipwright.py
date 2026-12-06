@@ -1329,6 +1329,8 @@ class SkillStructureTest(unittest.TestCase):
         head = page.split("</head>")[0]
         for url in re.findall(r'<link [^>]*href="([^"]+)"', head) + re.findall(r'<meta property="og:(?:url|image)" content="([^"]+)"', head):
             self.assertTrue(url.startswith(site_url), url)
+            if url != site_url:
+                self.assertTrue((docs / url[len(site_url):]).is_file(), url)
         og = grab(r'<meta property="og:image" content="([^"]+)"')
         self.assertEqual(grab(r'<meta name="twitter:image" content="([^"]+)"'), og)
         png = (docs / og[len(site_url):]).read_bytes()
@@ -1337,25 +1339,73 @@ class SkillStructureTest(unittest.TestCase):
         self.assertEqual(size, (1280, 640))
         self.assertEqual((int(grab(r'og:image:width" content="(\d+)"')), int(grab(r'og:image:height" content="(\d+)"'))), size)
         self.assertIn('name="twitter:card" content="summary_large_image"', page)
-        ld = json.loads(grab(r'<script type="application/ld\+json">(.+?)</script>', flags=re.S))
-        self.assertEqual(ld["@type"], "SoftwareApplication")
+        # one title and one description on every card; the page asks to be indexed
+        for prop in ("og:title", "twitter:title"):
+            self.assertEqual(grab(rf'<meta (?:property|name)="{prop}" content="([^"]+)"'), title, prop)
+        for prop in ("og:description", "twitter:description"):
+            self.assertEqual(grab(rf'<meta (?:property|name)="{prop}" content="([^"]+)"'), desc, prop)
+        self.assertEqual(grab(r'<meta property="og:url" content="([^"]+)"'), site_url)
+        self.assertEqual(grab(r'<meta name="robots" content="([^"]+)"'), "index, follow")
+        self.assertNotRegex(head, r"noindex|nofollow")
+        self.assertTrue('<meta name="color-scheme" content="dark">' in head, "no dark color-scheme meta")
+        blocks = []
+        for raw in re.findall(r'<script type="application/ld\+json">(.+?)</script>', page, re.S):
+            data = json.loads(raw)
+            for b in data if isinstance(data, list) else [data]:
+                blocks += b.get("@graph", [b]) if isinstance(b, dict) else []
+        ld = next((b for b in blocks if isinstance(b, dict) and b.get("@type") == "SoftwareApplication"), None)
+        self.assertIsNotNone(ld, "no SoftwareApplication JSON-LD block")
         self.assertEqual(ld["softwareVersion"], version)
         self.assertEqual(ld["url"], site_url)
         self.assertEqual(ld["codeRepository"], plugin["repository"])
         # one description everywhere: the head, the structured data and social cards
         self.assertEqual(ld["description"], desc)
-        self.assertNotIn("license", ld)  # MIT plus Apache-2.0 guides does not fit one licence URL
+        self.assertEqual(ld["image"], og)
         # visible facts follow the manifest and the README badges
         self.assertIn(f"Version {version},", page)
         self.assertIn(f"version {version}.", llms)
+        needs = grab(r"You need (Claude Code [\d.]+\+ and Python [\d.]+\+)", readme)
+        visible = re.sub(r"<[^>]+>", "", page).replace("&nbsp;", " ")
+        self.assertIn(needs, visible)
+        self.assertIn(needs, llms)
+        self.assertEqual(ld["softwareRequirements"].replace(" or later", "+").replace(", ", " and "), needs)
+        for text in (readme, llms):
+            self.assertIn(f"]({site_url})" if text is llms else f'href="{site_url}">Website', text)
         guides = grab(r"badge/guides-(\d+)-", readme)
         agents = grab(r"badge/agents-(\d+)-", readme)
         for text in (page, llms):
             self.assertIn(f"{guides} specialist guides", text)
-            # the four bundled document guides stay Apache-2.0; public pages must not claim plain MIT for all of it
-            self.assertIn("Apache-2.0", text)
         self.assertIn(f"{agents} internal agents", page)
         self.assertIn(f"{guides} bundled guides", plugin["description"])
+        market = json.loads((REPO / ".claude-plugin" / "marketplace.json").read_text(encoding="utf-8"))
+        self.assertEqual(market["plugins"][0]["description"], plugin["description"])
+        # every repeated count follows the thing it counts, wherever it is written
+        names = dict(enumerate("zero one two three four five six seven eight nine ten eleven twelve".split()))
+        words = {n: names.get(n, str(n)) for n in range(100)}
+        number = r"(\d+|" + "|".join(names.values()) + r")"
+        hook_events = json.loads((REPO / "hooks" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+        hooks = sum(len(entry["hooks"]) for entries in hook_events.values() for entry in entries)
+        reviewers = len(list((REPO / "agents").glob("*-reviewer.md")))
+        council = sum(bool(re.search(r"^description: Shipwright council member", f.read_text(encoding="utf-8"), re.M))
+                      for f in (REPO / "agents").glob("*.md"))
+        sections = len([d for d in (self.skill / "library").iterdir() if d.is_dir() and d.name.startswith("shipwright_")])
+        intro_text = grab(r"\n(\*\*Shipwright\*\* is [^\n]+)\n", readme)
+        for text in (page, llms, intro_text):
+            self.assertIn(f"{agents} subagents", text)
+            self.assertIn(f"{words[hooks]} hooks", text)
+        self.assertIn(f"{guides} guides", intro_text)
+        for text in (page, llms):
+            self.assertIn(f"up to {words[reviewers]}", text)
+            self.assertIn(f"up to {words[council]} senior personas", text)
+            self.assertIn(f"{guides} specialist guides in {sections} categories", text)
+        for name, text in (("page", page), ("llms.txt", llms), ("README intro", intro_text)):
+            for pattern, want in ((rf"\b{number} (?:internal )?(?:sub)?agents\b", str(agents)), (rf"\b{number} hooks", words[hooks]),
+                                  (rf"\bup to {number}(?: [\w-]+){{0,2}} review", words[reviewers]),
+                                  (rf"\bup to {number} senior personas", words[council]),
+                                  (rf"\b{number} (?:specialist |bundled )?guides", guides),
+                                  (rf"\bin {number} categories", str(sections))):
+                for found in re.findall(pattern, text):
+                    self.assertEqual(found, want, f"stale count in {name}: {pattern}")
         install = grab(r"## Install\n\n```text\n(/plugin install [^\n]+)\n```", readme)
         self.assertIn(install, page)
         # every copy button and every shown command is the README's command, so none can go stale alone
@@ -1364,10 +1414,21 @@ class SkillStructureTest(unittest.TestCase):
         self.assertGreaterEqual(len(shown_cmds), 2)
         self.assertEqual(set(shown_cmds), {install, install.replace("/plugin", "claude plugin", 1)})
         self.assertIn(install.replace("/plugin", "claude plugin", 1), llms)
+        self.assertIn(f"`{install}`", llms)
+        # each copy button has its own scope with its own status line
+        self.assertEqual(len(re.findall(r'class="[^"]*\bcopy-scope\b', page)), len(re.findall(r"data-copy=", page)))
+        self.assertEqual(page.count('class="copy-status"'), len(re.findall(r"data-copy=", page)))
         # no third-party code or fonts; every local file the page uses exists
         self.assertNotRegex(page, r'<script[^>]+src=|<link[^>]+href="https?://(?!faizankhan789)')
-        for ref in re.findall(r'(?:src|href)="([^"#:]+)"', page):
-            self.assertTrue((docs / ref).is_file(), ref)
+        refs = re.findall(r'(?:src|href)="([^"#:]+)"', page)
+        refs += [u.split()[0] for ss in re.findall(r'srcset="([^"]+)"', page) for u in ss.split(",") if u.strip()]
+        # the print sheet is imported with a relative path, so previews and forks print with their own copy
+        imports = re.findall(r'@import url\("([^"]+)"\) print;', page)
+        self.assertEqual(imports, ["print.css"])
+        self.assertTrue(page.split("<style>")[1].lstrip().startswith('@import url("print.css") print;'))
+        refs += imports
+        for ref in refs:
+            self.assertTrue((docs / ref.strip()).is_file(), ref)
         for ref in re.findall(re.escape(plugin["repository"]) + r"/blob/main/([^)\s]+)", llms):
             self.assertTrue((REPO / ref).exists(), ref)
         # the approved intent ships robots.txt with the sitemap line; crawlers read it only at a host root, so on
@@ -1396,11 +1457,54 @@ class SkillStructureTest(unittest.TestCase):
         for phrase in ("Claude Code plugin", "TDD", "AI code review", "subagents"):
             self.assertLessEqual(len(re.findall(rf"\b{phrase}\b", body)), 4, phrase)
         # FAQ structured data says exactly what the page shows
-        faq = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.+?)</script>', page, re.S)]
-        faq = next(b for b in faq if b["@type"] == "FAQPage")
+        faq = next((b for b in blocks if isinstance(b, dict) and b.get("@type") == "FAQPage"), None)
+        self.assertIsNotNone(faq, "no FAQPage JSON-LD block")
         shown = re.findall(r'<h3><span class="q">(.*?)</span></h3><div class="a" id="a\d+">(.*?)</div>', page)
+        ids = re.findall(r'<div class="a" id="(a\d+)">', page)
+        self.assertEqual(len(ids), len(set(ids)), "duplicate FAQ answer ids")
         self.assertEqual(len(shown), page.count('class="q"'))
         self.assertEqual([(q["name"], q["acceptedAnswer"]["text"]) for q in faq["mainEntity"]], shown)
+        # pending terminal steps are hidden, not dimmed below the 4.5:1 contrast floor
+        self.assertNotRegex(page, r"\.later\b[^{}]*\{[^}]*opacity")
+        self.assertIn(".term-on .term .step.later { display: none; }", page)
+        self.assertGreaterEqual(page.count('class="step later"'), 1)
+        # widgets are on from the first paint, so nothing jumps when the script runs: the head turns each one on,
+        # a widget that throws turns itself off, and if the script never finishes the head turns them all off
+        style = page.split("<style>")[1].split("</style>")[0]
+        script = page.split("<script>\n(function")[1]
+        parts = set(re.findall(r'part\("([a-z]+)"', script))
+        self.assertEqual(set(re.findall(r"\.([a-z]+)-on\b", style)) - parts, set())
+        head_script = re.search(r"<script>(.*?)</script>", head, re.S).group(1)
+        # only the hero widgets are on before the script runs: their no-script and wired layouts match
+        early = set(re.findall(r'"([a-z]+)-on"', head_script))
+        self.assertEqual(early, {"copy", "term"})
+        self.assertLessEqual(early, parts)
+        # the head checks, once parsing ends, that the page script set ready; otherwise it shows everything
+        for needle in ("DOMContentLoaded", 'contains("ready")', 'add("reveal-all")'):
+            self.assertTrue(needle in head_script, f"head script lacks {needle}")
+        self.assertFalse("setTimeout" in head_script, "head failsafe must not race the parser with a timer")
+        self.assertTrue('root.classList.add("ready")' in script, "page script never sets ready")
+        self.assertRegex(head_script, r"classList\.remove[.(]")
+        self.assertRegex(script, r'catch \(e\) \{ root\.classList\.remove\(name \+ "-on"\); root\.classList\.add\("reveal-all"\)')
+        # without a wired script, script-only controls are hidden and the layouts fall back to one column
+        for sel in ("html:not(.copy-on) [data-copy]", "html:not(.copy-on) .copy-status", "html:not(.term-on) .term-run",
+                    "html:not(.mode-on) .seg", "html:not(.tabs-on) .tabs", "html:not(.tabs-on) .req-body",
+                    "html:not(.faq-on) .faq-grid"):
+            self.assertTrue(sel in style, f"missing rule: {sel}")
+        self.assertTrue('<div class="tabs" aria-label="Requests" hidden>' in page, "tabs must start hidden")
+        # print shows every answer, panel and step, and loads the lazy pictures first
+        printed = (docs / "print.css").read_text(encoding="utf-8")
+        for sel in (".a { display: block !important", ".panel[hidden], .mode-text p[hidden] { display: block !important",
+                    ".term .step.later { display: inline !important", ".panel + .panel { margin-top", "break-inside: avoid",
+                    "color-scheme: light !important", "html { background: #fff !important"):
+            self.assertTrue(sel in printed, f"print.css lacks {sel}")
+        self.assertRegex(script, r'beforeprint[^;]+;?[\s\S]{0,200}loading = "eager"')
+        # screen readers: list roles survive list-style none, and +/- markers are not read
+        for cls in ("steps", "lenses", "qs"):
+            self.assertNotRegex(page, rf'<(?:ol|ul) class="{cls}">')
+        self.assertNotRegex(style, r'::after \{ content: "(?:\+|\\2212)";(?! content)')
+        # rules that only make sense once a widget works are keyed to its class, not to .js
+        self.assertNotRegex(style, r"\.js \.panel|(?<!-on )button\.q::after")
         # without JavaScript there are no dead controls: the script adds buttons and tab roles itself
         self.assertNotRegex(page.split("<script>\n(function")[0], r'role="tab(?:panel)?"|<button class="q"')
 

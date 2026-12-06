@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("js");setTimeout(function(){var d=document.documentElement;if(!d.classList.contains("ready"))d.classList.add("reveal-all");},2500);</script>
+<script>(function(){var d=document.documentElement,on=["copy-on","term-on"];d.classList.add.apply(d.classList,["js"].concat(on));document.addEventListener("DOMContentLoaded",function(){if(!d.classList.contains("ready")){d.classList.add("reveal-all");d.classList.remove.apply(d.classList,on);}});})();</script>
 <title>Shipwright: Claude Code plugin for TDD and AI code review</title>
 <meta name="description" content="Free Claude Code plugin that makes the agent prove work is done: TDD with a failing test first, root-cause bug fixes and up to seven code review subagents.">
 <link rel="canonical" href="https://faizankhan789.github.io/Shipwright/">
 <meta name="theme-color" content="#0a0f1e">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Faizan Khan">
 <link rel="icon" type="image/png" href="https://faizankhan789.github.io/Shipwright/icon.png">
 <link rel="apple-touch-icon" href="https://faizankhan789.github.io/Shipwright/icon.png">
 <link rel="sitemap" type="application/xml" href="https://faizankhan789.github.io/Shipwright/sitemap.xml">
-<link rel="alternate" type="text/plain" href="https://faizankhan789.github.io/Shipwright/llms.txt" title="llms.txt">
+<link rel="describedby" type="text/plain" href="https://faizankhan789.github.io/Shipwright/llms.txt" title="llms.txt">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shipwright">
 <meta property="og:title" content="Shipwright: Claude Code plugin for TDD and AI code review">
@@ -27,6 +28,7 @@
 <meta name="twitter:title" content="Shipwright: Claude Code plugin for TDD and AI code review">
 <meta name="twitter:description" content="Free Claude Code plugin that makes the agent prove work is done: TDD with a failing test first, root-cause bug fixes and up to seven code review subagents.">
 <meta name="twitter:image" content="https://faizankhan789.github.io/Shipwright/og.png">
+<meta name="twitter:image:alt" content="Shipwright logo beside the headline Make Claude Code prove it and a terminal showing a refused, then verified, step">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -38,7 +40,7 @@
   "softwareVersion": "1.2.0",
   "applicationCategory": "DeveloperApplication",
   "applicationSubCategory": "Claude Code plugin",
-  "operatingSystem": "macOS, Linux, Windows (tested under Wine)",
+  "operatingSystem": "macOS, Linux, Windows (engine and core workflow tested under Wine)",
   "softwareRequirements": "Claude Code 2.1.275 or later, Python 3.9 or later",
   "codeRepository": "https://github.com/faizankhan789/Shipwright",
   "image": "https://faizankhan789.github.io/Shipwright/og.png",
@@ -81,7 +83,7 @@
    "name": "Why does Claude Code say “done” when tests still fail?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "An AI coding agent's report is not evidence. Shipwright moves the check into a script: every planned check must pass against the current code, and evidence is tied to a fingerprint of that code, so a pass recorded before the last change stops counting."
+    "text": "An AI coding agent's report is not evidence. Shipwright moves the check into a script: every planned check must pass against the current code, and in a git repo evidence is tied to a fingerprint of that code, so a pass recorded before the last change stops counting."
    }
   },
   {
@@ -97,7 +99,7 @@
    "name": "Does it trigger on every message?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Questions, explanations, read-only requests, exact one-line edits and slash commands get nothing. The always-on cost is the skill and agent descriptions; a short routing note is added only to prompts that need it."
+    "text": "No. Questions, explanations, read-only requests, exact one-line edits and slash commands get nothing. The always-on cost is the skill and agent descriptions, plus a one-line resume note in projects that use Shipwright; a short routing note is added only to prompts that need it."
    }
   },
   {
@@ -113,7 +115,7 @@
    "name": "Does it catch scope creep?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The intent reviewer flags work nobody asked for, and in a git repo the verified gate refuses files changed outside the plan."
+    "text": "The intent reviewer flags work nobody asked for, and in a git repo the verified gate refuses changed files that the plan does not name."
    }
   },
   {
@@ -121,7 +123,7 @@
    "name": "How is it different from plan mode?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Shipwright's plans are files in .shipwright/ with Given/When/Then acceptance criteria and planned checks. Approval hashes the intent so later edits are caught, and any later session can resume the item from its status."
+    "text": "Shipwright's plans are files in .shipwright/ with planned checks, and feature plans add Given/When/Then acceptance criteria. Approval hashes the intent so later edits are caught, and any later session can resume the item from its status."
    }
   },
   {
@@ -169,7 +171,7 @@
    "name": "Where is my data stored?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "In .shipwright/ in your project: plans, decisions, signed evidence and logs. Commit it to share with your team, or add it to .gitignore to keep it local."
+    "text": "In .shipwright/ in your project: plans, decisions, signed evidence and logs. Commit it to share with your team (teammates who check the signed evidence need the same key, set with SHIPWRIGHT_KEY_FILE), or add it to .gitignore to keep it local."
    }
   },
   {
@@ -185,7 +187,7 @@
    "name": "Which platforms does it run on?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "macOS is tested natively (Intel under Rosetta) and Linux with the full test suite in Docker. Windows is tested under Wine, not yet on a real Windows machine, and Claude Code there needs Git Bash for the hooks."
+    "text": "macOS is tested natively (Intel under Rosetta) and Linux with the full test suite in Docker. On Windows the engine and core workflow are tested under Wine, not yet on a real Windows machine, and Claude Code there needs Git Bash for the hooks."
    }
   },
   {
@@ -193,14 +195,16 @@
    "name": "Is it free and open source?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes. Shipwright is free and MIT licensed. Some bundled guides, including the four document guides (docx, pdf, pptx, xlsx), come from other projects and keep their own Apache-2.0 licence."
+    "text": "Yes. Shipwright is free, and all of its source is on GitHub."
    }
   }
  ]
 }
 </script>
 <style>
+@import url("print.css") print;
 :root {
+  color-scheme: dark;
   --bg: #0a0f1e;
   --surface: #121a2f;
   --surface-2: #1a2540;
@@ -217,9 +221,9 @@
   --you: #2a2410;
   --gate-1: #13213f;
   --gate-2: #173061;
-  --gate-3: #0f3b52;
+  --gate-3: #142a4d;
   --gate-4: #1b2a49;
-  --gate-5: #1e3a8a;
+  --gate-5: #1a2f6b;
   --mode-interactive: #1e3a8a;
   --mode-auto: #0f3b52;
   --seg-bg: rgba(6, 10, 21, 0.55);
@@ -229,8 +233,6 @@
   --term-ok: #6ee7a8;
   --term-bad: #fca5a5;
   --term-red: #fdba74;
-  --term-btn: #15203a;
-  --term-btn-line: #33456e;
   --font: "Avenir Next", "Montserrat", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace; /* shipwright-art-direction-ignore: real code and terminal fragments only */
   --s-small: 0.875rem;
@@ -255,10 +257,14 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
 p { margin: 0; }
 .muted { color: var(--muted); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .skip:focus { width: auto; height: auto; clip: auto; left: var(--margin); top: 1rem; background: var(--ink); color: var(--bg); padding: 0.75rem 1rem; z-index: 10; }
-html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
+/* a control shows only once its script part is wired up (class <part>-on on html) */
+html:not(.copy-on) [data-copy], html:not(.copy-on) .copy-status, html:not(.term-on) .term-run, html:not(.mode-on) .seg, html:not(.tabs-on) .tabs { display: none !important; }
+/* without the tabs or the FAQ script, panels and answers use the full width */
+html:not(.tabs-on) .req-body, html:not(.faq-on) .faq-grid { grid-template-columns: 1fr; }
+html:not(.faq-on) .qs { max-width: 70ch; }
 
 /* one button component, two sizes */
 .btn {
@@ -282,10 +288,14 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 1.25rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; font-weight: 700; font-size: var(--s-lead); }
 .brand img { width: 44px; height: 44px; }
+.hero-cmd { margin-top: 1rem; color: var(--muted); }
+.hero-cmd code { overflow-wrap: break-word; }
 .top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; list-style: none; margin: 0; padding: 0; }
 .top nav a { text-decoration: none; color: var(--muted); display: inline-block; padding-block: 0.7rem; transition: color 180ms; }
 .top nav a:hover { color: var(--ink); }
 .top-actions { display: flex; align-items: center; gap: 1.25rem; }
+.top-actions .link-arrow { color: var(--muted); font-weight: 500; }
+.top-actions .link-arrow:hover { color: var(--ink); }
 
 /* hero */
 .hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5.5rem) 0; }
@@ -294,34 +304,32 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 2rem; }
 .hero-mark { display: flex; align-items: center; gap: 1rem; margin-top: 2rem; }
 .hero-mark img { width: 120px; }
-.hero-mark p { font-size: var(--s-small); max-width: 30ch; }
+.hero-mark p { font-size: var(--s-small); max-width: 34ch; text-wrap: pretty; }
 
 /* product fragments keep their own conventions */
-/* later steps wait dimmed in place, so the terminal never grows under the pointer */
-.term { background: var(--term); border-radius: 10px; border: 1px solid var(--term-line); overflow: hidden; margin: 0; } /* shipwright-art-direction-ignore: data-ui terminal chrome */
+.term { background: var(--term); border-radius: var(--radius); border: 1px solid var(--term-line); overflow: hidden; margin: 0; } /* shipwright-art-direction-ignore: data-ui terminal chrome */
 .term-bar > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .term-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.9rem; background: var(--term-bar); border-bottom: 1px solid var(--term-line); font-size: var(--s-small); color: var(--muted); } /* shipwright-art-direction-ignore: data-ui terminal chrome */
-.term pre { margin: 0; padding: 1rem 1.1rem 1.25rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--term-ink); }
+.term pre { margin: 0; padding: 1rem 1.1rem 1.25rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: break-word; color: var(--term-ink); }
 .term .cmd { color: var(--term-cmd); }
 .term .ok { color: var(--term-ok); }
 .term .bad { color: var(--term-bad); }
 .term .red { color: var(--term-red); }
 .term .you { color: var(--star); }
 .term .note { color: var(--muted); }
-.js .term .step.later { opacity: 0.22; }
-.term .step { transition: opacity 320ms var(--ease-out); }
-.term-run { min-height: 44px; padding: 0 0.9rem; border-radius: 4px; border: 1px solid var(--term-btn-line); background: var(--term-btn); color: var(--ink); font: 600 var(--s-small)/1 var(--font); cursor: pointer; flex: none; } /* shipwright-art-direction-ignore: data-ui terminal control */
-.term-run:hover { background: var(--surface-3); }
-.term-run:active { transform: scale(0.97); }
+/* steps not run yet are out of the flow; the terminal is pinned to the top of its cell, so it grows downward and the button stays put */
+.term-on .term .step.later { display: none; }
+.hero .term { align-self: start; }
+.term-bar .term-run { flex: none; }
 
 /* call and response */
 .calls { padding-top: var(--section); }
 .calls-col { margin-left: calc(100% * 3 / 12); max-width: 640px; }
 .calls h2 { font-size: var(--s-head); margin-bottom: 3.5rem; }
 .exchange + .exchange { margin-top: 5.5rem; }
-.exchange > p { font-size: var(--s-lead); font-weight: 600; }
+.exchange > p:first-child { font-size: var(--s-lead); font-weight: 600; }
 .call { margin-top: 1rem; background: var(--surface); border-radius: var(--radius); padding: 1.25rem; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
-.call pre { margin: 0; min-width: 0; flex: 1; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.call pre { margin: 0; min-width: 0; flex: 1; white-space: pre-wrap; overflow-wrap: break-word; color: var(--ink); }
 .call .prompt { font-size: var(--s-body); }
 .response { margin: 1rem 0 0 3.5rem; }
 .exchange > .response-note { margin: 1rem 0 0 3.5rem; color: var(--muted); max-width: 52ch; font-size: var(--s-body); font-weight: 400; }
@@ -335,7 +343,7 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 /* the band keeps 20px of its own inset; the inner wrap adds the rest so text lines up with the page margin */
 .gate-in, .mode > .wrap { padding-inline: calc(var(--margin) - 20px); }
 .gate-in { display: grid; grid-template-columns: 6fr 5fr; gap: 2rem; align-items: center; min-height: calc(20vh - 56px); }
-.gate h3 { font-size: var(--s-head); max-width: 22ch; }
+.gate h3 { font-size: var(--s-lead); max-width: 26ch; }
 .gate p { max-width: 46ch; }
 
 /* review */
@@ -345,7 +353,8 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 .review h2.sub { font-size: var(--s-lead); margin-top: 3rem; }
 .review-copy p { margin-top: 1rem; max-width: 44ch; }
 .lenses { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 2.5rem; }
-.lenses strong { display: block; font-size: var(--s-lead); margin-bottom: 0.35rem; }
+.lenses strong { display: block; font-size: var(--s-body); margin-bottom: 0.35rem; }
+.lenses li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .lenses li { color: var(--muted); }
 .lenses strong { color: var(--ink); }
 
@@ -355,9 +364,9 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 .mode h2 { font-size: var(--s-head); }
 .mode-text { margin-top: 1rem; max-width: 40ch; font-size: var(--s-lead); }
 .mode-text p + p { margin-top: 0.75rem; }
-.js .mode-text p[hidden] { display: none; }
+.mode-on .mode-text p[hidden] { display: none; }
 .mode-in { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem; align-items: center; }
-.seg { display: inline-flex; font-size: var(--s-head); padding: 4px; border-radius: var(--radius); background: var(--seg-bg); max-width: 100%; }
+.seg { display: inline-flex; font-size: var(--s-lead); padding: 4px; border-radius: var(--radius); background: var(--seg-bg); max-width: 100%; }
 .seg button { font: 600 1em/1 var(--font); color: var(--ink); background: transparent; border: 0; border-radius: var(--radius); padding: 0.35em 0.6em; cursor: pointer; min-height: 44px; transition: background-color 300ms var(--ease-out), color 300ms; }
 .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
@@ -376,7 +385,7 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 .tab[aria-selected="true"] small { color: var(--ink-on-light); }
 .panel h3 { font-size: var(--s-lead); margin-bottom: 1rem; }
 .panel + .panel { margin-top: 3rem; }
-.js .panel + .panel { margin-top: 0; }
+.tabs-on .panel + .panel { margin-top: 0; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .steps li { display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; min-height: 76px; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--surface); }
 .steps li:nth-child(even) { background: var(--surface-2); }
@@ -401,13 +410,14 @@ html:not(.js) [data-copy], html:not(.js) .js-only { display: none !important; }
 .q::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
 span.q { color: var(--ink); cursor: default; }
 .q:hover, .q[aria-expanded="true"] { color: var(--ink); }
-.q[aria-expanded="true"]::before { background: var(--star); }
+.q[aria-expanded="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 .a { padding: 0.5rem 0 1rem 1.4rem; max-width: 60ch; }
-.pane { grid-column: 3; position: sticky; top: 120px; align-self: start; display: none; font-size: var(--s-lead); line-height: 1.4; max-width: 40ch; max-height: calc(100vh - 140px); overflow: auto; transition: opacity 150ms; }
-.js .pane { display: block; }
-.js .a { display: none; }
+.pane { grid-column: 3; position: sticky; top: 120px; align-self: start; display: none; font-size: var(--s-lead); line-height: 1.4; max-width: 40ch; transition: opacity 150ms; }
+@media (max-height: 520px) { .pane { position: static; } }
+.faq-on .pane { display: block; }
+.faq-on .a { display: none; }
 /* wide screens: the picked answer is drawn in the pane, and screen readers read it in place */
-.js li.open .a { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.faq-on li.open .a { display: block; position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* install */
 .close { padding-top: var(--section); }
@@ -453,10 +463,15 @@ span.q { color: var(--ink); cursor: default; }
   .tab { flex: 1 1 40%; min-height: 60px; }
   .steps li { grid-template-columns: 1fr; gap: 0.25rem; }
   .faq-grid { grid-template-columns: 1fr; }
-  .js .pane { display: none; }
-  .js li.open .a { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .faq-on .pane { display: none; }
+  .faq-on button.q::after { content: "+"; content: "+" / ""; margin-left: auto; padding-left: 1rem; font-weight: 600; color: var(--ink); }
+  .faq-on button.q[aria-expanded="true"]::after { content: "\2212"; content: "\2212" / ""; }
+  .faq-on li.open .a { position: static; width: auto; height: auto; margin: 0; padding: 0.5rem 0 1rem 1.4rem; overflow: visible; clip: auto; white-space: normal; }
   .foot { grid-template-columns: 1fr; gap: 0.5rem; }
   .foot .right { justify-self: start; }
+}
+@media (max-width: 360px) {
+  .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: 0.5rem; }
 }
 @media (max-width: 600px) {
   .call { flex-direction: column; align-items: stretch; }
@@ -464,15 +479,16 @@ span.q { color: var(--ink); cursor: default; }
   .top-actions { display: none; }
   .top nav ul { gap: 0 1rem; font-size: var(--s-small); }
   .seg button { padding: 0.35em 0.45em; }
+  .term-bar > span { white-space: normal; }
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap top">
-  <a class="brand" href="https://faizankhan789.github.io/Shipwright/"><img src="icon.png" alt="" width="44" height="44">Shipwright</a>
+  <a class="brand" href="https://faizankhan789.github.io/Shipwright/"><img src="icon-88.png" alt="" width="44" height="44">Shipwright</a>
   <nav aria-label="Primary">
-    <ul>
+    <ul role="list">
       <li><a href="#how">How it works</a></li>
       <li><a href="#gates">Gates</a></li>
       <li><a href="#review">Review</a></li>
@@ -495,16 +511,17 @@ span.q { color: var(--ink); cursor: default; }
         <button class="btn btn-primary" type="button" data-copy="/plugin install shipwright --marketplace faizankhan789/Shipwright">Copy install command</button>
         <a class="link-arrow" href="https://github.com/faizankhan789/Shipwright">Read the source <span aria-hidden="true">→</span></a>
       </div>
-      <p class="copy-status js-only" role="status"></p>
+      <p class="hero-cmd"><code>/plugin install shipwright --marketplace faizankhan789/Shipwright</code></p>
+      <p class="copy-status" role="status"></p>
       <div class="hero-mark">
         <img src="logo-240.png" alt="Shipwright logo: a sailing ship with a code bracket on its hull under a gold star" width="240" height="202">
-        <p class="muted">Free and open source. Version 1.2.0, for Claude Code 2.1.275+ and Python 3.9+. MIT licence; some bundled guides keep their own Apache-2.0 licence.</p>
+        <p class="muted">Free and open source. Version 1.2.0, for Claude Code 2.1.275+ and Python&nbsp;3.9+.</p>
       </div>
     </div>
     <figure class="term" data-ui>
       <figcaption class="sr">A bug fix that Shipwright refuses until there is proof, then accepts</figcaption>
-      <div class="term-bar"><span aria-hidden="true">fixing a login bug: real output, shortened</span><button class="term-run js-only" type="button">Run next step</button></div>
-<pre aria-live="polite"><code><span class="step"><span class="you">you</span>   Fix the 500 error on login
+      <div class="term-bar"><span aria-hidden="true">fixing a login bug: real output, shortened</span><button class="btn btn-quiet btn-sm term-run" type="button">Run step 2 of 3</button></div>
+<pre><code><span class="step"><span class="you">you</span>   Fix the 500 error on login
 <span class="note"># Claude fixes auth.py, adds a test, and tries to finish</span>
 <span class="cmd">$ shipwright.py verify 001 -- python3 test_auth.py</span>
 <span class="ok">PASS (exit 0): python3 test_auth.py</span>
@@ -512,18 +529,19 @@ span.q { color: var(--ink); cursor: default; }
 <span class="bad">REFUSED building -&gt; verified:
   - no red run recorded: test-first means a failing test before the code; …
   - bugfix without a real root-cause hypothesis (6+ words, …</span>
-</span><span class="step later">
+</span><span class="step later" data-say="the fix is set aside, the test fails for the bug, and the root cause is logged.">
 <span class="note"># set the fix aside and prove the test catches the bug</span>
 <span class="cmd">$ git stash push auth.py</span>
 <span class="cmd">$ shipwright.py verify 001 --expect-fail -- python3 test_auth.py</span>
 <span class="red">RED (expected failure, exit 1): python3 test_auth.py</span>
 <span class="cmd">$ shipwright.py log 001 "HYPOTHESIS: login crashes because lower is called on None"</span>
-</span><span class="step later">
+</span><span class="step later" data-say="the fix is back, the test passes, and the item is verified.">
 <span class="cmd">$ git stash pop</span>
 <span class="cmd">$ shipwright.py verify 001 -- python3 test_auth.py</span>
 <span class="ok">PASS (exit 0): python3 test_auth.py</span>
 <span class="cmd">$ shipwright.py mark 001 verified</span>
 <span class="ok">001-fix-the-500-error-on-login: building -&gt; verified</span></span></code></pre>
+      <p class="sr" id="term-status" role="status"></p>
     </figure>
   </section>
 
@@ -533,29 +551,29 @@ span.q { color: var(--ink); cursor: default; }
       <div class="exchange copy-scope" data-rise>
         <p>First, install the plugin inside Claude Code.</p>
         <div class="call"><pre><code>/plugin install shipwright --marketplace faizankhan789/Shipwright</code></pre><button class="btn btn-quiet btn-sm" type="button" data-copy="/plugin install shipwright --marketplace faizankhan789/Shipwright" aria-label="Copy install command">Copy</button></div>
-        <p class="copy-status js-only" role="status"></p>
+        <p class="copy-status" role="status"></p>
         <p class="response-note">Restart Claude Code. Its four hooks load with it: resume, prompt routing, the evidence guard and the design check.</p>
       </div>
       <div class="exchange" data-rise>
         <p>Then ask for real work, in plain words.</p>
         <div class="call"><span class="prompt">Add CSV export to reports</span></div>
-        <div class="response" data-ui><div class="term"><div class="term-bar"><span>UserPromptSubmit hook, real output, shortened</span></div><pre><code>Shipwright: invoke the `shipwright` skill (Skill tool) before acting. First action: call the Skill tool with skill "shipwright" (if a session rule requires other skills first, do those, then shipwright), even for small tasks such as tests or refactors; it sizes the task and follows its phases.</code></pre></div></div>
+        <div class="response" data-ui><figure class="term"><figcaption class="term-bar"><span>UserPromptSubmit hook, real output, shortened</span></figcaption><pre><code>Shipwright: invoke the `shipwright` skill (Skill tool) before acting. First action: call the Skill tool with skill "shipwright" (if a session rule requires other skills first, do those, then shipwright), even for small tasks such as tests or refactors; it sizes the task and follows its phases. …</code></pre></figure></div>
       </div>
       <div class="exchange" data-rise>
         <p>A plan with gaps can't be approved.</p>
         <div class="call"><pre><code>shipwright.py mark 001 ready</code></pre></div>
-        <div class="response" data-ui><div class="term"><div class="term-bar"><span>real output, shortened</span></div><pre><code><span class="bad">REFUSED draft -&gt; ready:</span>
+        <div class="response" data-ui><figure class="term"><figcaption class="term-bar"><span>real output, shortened</span></figcaption><pre><code><span class="bad">REFUSED draft -&gt; ready:</span>
   - unfilled template marker on body line 11: **Problem:** FILL: what is broken or missing, and why it matters (1-2
   - unfilled template marker on body line 13: **Approach:** FILL: the high-level approach, the "what" (1-2 sentences
 <span class="note">  … 7 more unfilled template markers</span>
   - risk not set: `shipwright.py set &lt;id&gt; risk=low|medium|high` (business impact if this is wrong)
-  - size M and initiative slices need an explicit approver: `mark &lt;id&gt; ready --approved-by &lt;the human's name&gt;`</code></pre></div></div>
+  - size M and initiative slices need an explicit approver: `mark &lt;id&gt; ready --approved-by &lt;the human's name&gt;` …</code></pre></figure></div>
       </div>
     </div>
   </section>
 
   <figure class="plate" data-rise>
-    <img src="img/caulking-the-hull.jpg" alt="Seventeenth-century etching: workers caulk the hull of a large sailing ship in harbour while a rowing boat passes" width="1800" height="1176" loading="lazy">
+    <img src="img/caulking-the-hull.jpg" srcset="img/caulking-the-hull-900.jpg 900w, img/caulking-the-hull.jpg 1800w" sizes="100vw" alt="Seventeenth-century etching: workers caulk the hull of a large sailing ship in harbour while a rowing boat passes" width="1800" height="1176" loading="lazy">
     <figcaption class="wrap"><span>Men caulking the hull of a ship, etching by Reinier Nooms, 17th century. A shipwright seals and checks the hull before it sails.</span></figcaption>
   </figure>
 
@@ -564,10 +582,10 @@ span.q { color: var(--ink); cursor: default; }
       <h2 id="gates-title" data-rise>TDD and verification gates</h2>
       <p class="muted" data-rise style="--i:1">What the script refuses: shipwright.py holds each item's status and won't move it until these hold.</p>
     </div>
-    <div class="gate" style="--fill: var(--gate-1)" data-rise><div class="wrap gate-in"><h3>No feature build until you approve the plan.</h3><p>For size M and up, intent, criteria, size, type and checks are hashed at approval, so a later edit is caught.</p></div></div>
+    <div class="gate" style="--fill: var(--gate-1)" data-rise><div class="wrap gate-in"><h3>No feature build until you approve the plan.</h3><p>Feature plans wait for your approval, then their intent, criteria, size, type and checks are hashed, so a later edit is caught. Small fixes approve themselves.</p></div></div>
     <div class="gate" style="--fill: var(--gate-2)" data-rise><div class="wrap gate-in"><h3>No “verified” without a failing test on record.</h3><p>Features and bug fixes need a red run, a test that failed, recorded during the build. Refactors and chores are exempt.</p></div></div>
-    <div class="gate" style="--fill: var(--gate-3)" data-rise><div class="wrap gate-in"><h3>No bug fix without a root cause.</h3><p>Bug fixes need a logged root-cause HYPOTHESIS as well as the regression test's red run.</p></div></div>
-    <div class="gate" style="--fill: var(--gate-4)" data-rise><div class="wrap gate-in"><h3>No “done” without fresh evidence.</h3><p>Evidence is signed, hash-chained and tied to a fingerprint of your code. Change the code and old passes stop counting.</p></div></div>
+    <div class="gate" style="--fill: var(--gate-3)" data-rise><div class="wrap gate-in"><h3>No verified bug fix without a logged root cause.</h3><p>Bug fixes need a logged root-cause HYPOTHESIS as well as the regression test's red run.</p></div></div>
+    <div class="gate" style="--fill: var(--gate-4)" data-rise><div class="wrap gate-in"><h3>No “done” without fresh evidence.</h3><p>Evidence is signed and hash-chained. In a git repo it is tied to a fingerprint of your code, so changing the code makes old passes stop counting.</p></div></div>
     <div class="gate" style="--fill: var(--gate-5)" data-rise><div class="wrap gate-in"><h3>No review finding left pending.</h3><p>Feature reviews run up to seven independent reviewer agents. Verified needs a logged row from each required reviewer and none still pending.</p></div></div>
   </section>
 
@@ -579,7 +597,7 @@ span.q { color: var(--ink); cursor: default; }
         <h2 class="sub" data-rise style="--i:2">Expert council for architecture decisions</h2>
         <p data-rise style="--i:3">For decisions that are hard to reverse, up to five senior personas debate in three anonymized rounds. An independent judge then scores the options blind, and the dissent is kept in decision.md.</p>
       </div>
-      <ul class="lenses" data-rise style="--i:1">
+      <ul class="lenses" role="list" data-rise style="--i:1">
         <li><strong>Blind reviewer</strong> reads only the diff and lists what is wrong or missing.</li>
         <li><strong>Edge cases</strong> traces unhandled branches, deletions and false claims in the plan.</li>
         <li><strong>Verification gaps</strong> finds changed behaviour that no test would catch.</li>
@@ -596,11 +614,11 @@ span.q { color: var(--ink); cursor: default; }
       <div>
       <h2 id="mode-title">Interactive mode or auto mode</h2>
       <div class="mode-text" aria-live="polite">
-        <p data-mode-text="interactive">Interactive mode pauses twice: once for you to approve the plan, once for you to accept the result.</p>
+        <p data-mode-text="interactive">Interactive mode pauses for you to approve the plan for a feature or bigger build, and to accept the finished result.</p>
         <p data-mode-text="auto">Auto mode has no checkpoints. Judgment calls are logged as rulings you can overturn, and a real gap in intent blocks only that item.</p>
       </div>
       </div>
-      <div class="seg js-only" data-ui role="group" aria-label="Working mode">
+      <div class="seg" data-ui role="group" aria-label="Working mode">
         <button type="button" aria-pressed="true" data-mode="interactive">Interactive</button>
         <button type="button" aria-pressed="false" data-mode="auto">Auto</button>
       </div>
@@ -609,7 +627,7 @@ span.q { color: var(--ink); cursor: default; }
 
   <section id="requests" class="wrap requests" aria-labelledby="req-title">
     <div class="req-head">
-      <h2 id="req-title" data-rise><span>Pick a request.</span> See the path it takes.</h2>
+      <h2 id="req-title" data-rise><span>Five kinds of request.</span> Five different paths.</h2>
     </div>
     <div class="req-body">
       <div class="tabs" aria-label="Requests" hidden>
@@ -622,53 +640,53 @@ span.q { color: var(--ink); cursor: default; }
       <div class="panels">
         <div class="panel" id="p-fix">
           <h3>“Fix the off-by-one in pagination”</h3>
-          <ol class="steps">
-            <li>Reproduces the bug and states a root-cause hypothesis<span>Shipwright</span></li>
-            <li>Writes a test that fails for the right reason<span>Shipwright</span></li>
-            <li>Makes the smallest fix<span>Shipwright</span></li>
-            <li>Runs the edge-case review and records fresh evidence<span>Shipwright</span></li>
-            <li class="you">Accepts the fixed result<span>You</span></li>
+          <ol class="steps" role="list">
+            <li>Reproduces the bug and states a root-cause hypothesis<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Writes a test that fails for the right reason<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Makes the smallest fix<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Runs the edge-case review and records fresh evidence<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li class="you">Accepts the fixed result<span><span class="sr"> (done by </span>You<span class="sr">)</span></span></li>
           </ol>
         </div>
         <div class="panel" id="p-feature">
           <h3>“Add CSV export to reports”</h3>
-          <ol class="steps">
-            <li>Reads the code before asking anything<span>Shipwright</span></li>
-            <li>Asks one numbered round of questions the code can't answer<span>Shipwright</span></li>
-            <li>Writes a plan with testable acceptance criteria<span>Shipwright</span></li>
-            <li class="you">Approves the plan, which freezes the intent<span>You</span></li>
-            <li>Builds it test-first<span>Shipwright</span></li>
-            <li>Runs up to seven independent reviewers; every finding gets a verdict<span>Shipwright</span></li>
-            <li class="you">Accepts the verified result<span>You</span></li>
+          <ol class="steps" role="list">
+            <li>Reads the code before asking anything<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Asks one numbered round of questions the code can't answer<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Writes a plan with testable acceptance criteria<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li class="you">Approves the plan, which freezes the intent<span><span class="sr"> (done by </span>You<span class="sr">)</span></span></li>
+            <li>Builds it test-first<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Runs up to seven independent reviewers; every finding gets a verdict<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li class="you">Accepts the verified result<span><span class="sr"> (done by </span>You<span class="sr">)</span></span></li>
           </ol>
         </div>
         <div class="panel" id="p-product">
           <h3>“Build a habit-tracking app”</h3>
-          <ol class="steps">
-            <li>Writes a one-page brief with numbered requirements<span>Shipwright</span></li>
-            <li>Convenes the expert council on hard-to-reverse decisions<span>Council</span></li>
-            <li>Records the architecture and decisions<span>Shipwright</span></li>
-            <li>Slices the work, walking skeleton first<span>Shipwright</span></li>
-            <li class="you">Approves the brief and slices<span>You</span></li>
-            <li>Runs each slice as its own feature, then reviews the seams<span>Shipwright</span></li>
+          <ol class="steps" role="list">
+            <li>Writes a one-page brief with numbered requirements<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Convenes the expert council on hard-to-reverse decisions<span><span class="sr"> (done by </span>Council<span class="sr">)</span></span></li>
+            <li>Records the architecture and decisions<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Slices the work, walking skeleton first<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li class="you">Approves the brief and slices<span><span class="sr"> (done by </span>You<span class="sr">)</span></span></li>
+            <li>Runs each slice as its own feature, then reviews the seams<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
           </ol>
         </div>
         <div class="panel" id="p-design">
           <h3>“Design the architecture for multi-tenant billing”</h3>
-          <ol class="steps">
-            <li>Analyzes the problem and writes measurable quality scenarios<span>Shipwright</span></li>
-            <li>Runs a three-round debate between up to five senior personas<span>Council</span></li>
-            <li>An independent judge scores the options blind<span>Judge</span></li>
-            <li>Delivers decision.md: options, trade-offs, risks and dissent<span>Shipwright</span></li>
-            <li class="you">Decides whether to build<span>You</span></li>
+          <ol class="steps" role="list">
+            <li>Analyzes the problem and writes measurable quality scenarios<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Runs a three-round debate between up to five senior personas<span><span class="sr"> (done by </span>Council<span class="sr">)</span></span></li>
+            <li>An independent judge scores the options blind<span><span class="sr"> (done by </span>Judge<span class="sr">)</span></span></li>
+            <li>Delivers decision.md: options, trade-offs, risks and dissent<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li class="you">Decides whether to build<span><span class="sr"> (done by </span>You<span class="sr">)</span></span></li>
           </ol>
         </div>
         <div class="panel" id="p-doc">
           <h3>“Make a PowerPoint from these notes”</h3>
-          <ol class="steps">
-            <li>Skips the plan: the deliverable is a file, not software<span>Shipwright</span></li>
-            <li>Follows the bundled Word, PDF, PowerPoint or Excel guide<span>Guide</span></li>
-            <li>Runs the guide's checks where it has them: validate, recalculate, render<span>Shipwright</span></li>
+          <ol class="steps" role="list">
+            <li>Skips the plan: the deliverable is a file, not software<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
+            <li>Follows the bundled Word, PDF, PowerPoint or Excel guide<span><span class="sr"> (done by </span>Guide<span class="sr">)</span></span></li>
+            <li>Runs the guide's checks where it has them: validate, recalculate, render<span><span class="sr"> (done by </span>Shipwright<span class="sr">)</span></span></li>
           </ol>
         </div>
       </div>
@@ -676,32 +694,32 @@ span.q { color: var(--ink); cursor: default; }
   </section>
 
   <figure class="plate" data-rise>
-    <img src="img/ships-on-the-stocks.jpg" alt="Etching of two large sailing ships under construction at a shipyard, one with its masts rigged and one with a tall carved stern" width="1800" height="1211" loading="lazy">
+    <img src="img/ships-on-the-stocks.jpg" srcset="img/ships-on-the-stocks-900.jpg 900w, img/ships-on-the-stocks.jpg 1800w" sizes="100vw" alt="Etching of two large sailing ships under construction at a shipyard, one with its masts rigged and one with a tall carved stern" width="1800" height="1211" loading="lazy">
     <figcaption class="wrap"><span>Two large ships under construction, etching by N. Artsay. One stage at a time, each checked before the next.</span></figcaption>
   </figure>
 
   <section id="faq" class="wrap faq" aria-labelledby="faq-title">
     <h2 id="faq-title" data-rise>Claude Code plugin FAQ</h2>
     <div class="faq-grid">
-      <ul class="qs">
+      <ul class="qs" role="list">
         <li><h3><span class="q">What is Shipwright?</span></h3><div class="a" id="a1">Shipwright is a Claude Code plugin that takes a feature, bug fix, refactor or whole product from intent to verified, reviewed code. It ships one skill, 17 internal agents, four hooks and a script, shipwright.py, that refuses to mark work done without evidence.</div></li>
         <li><h3><span class="q">Is Shipwright a skill, a subagent or a hook?</span></h3><div class="a" id="a2">All three. One skill runs the workflow, 17 internal subagents handle the council, building, debugging and review, four hooks handle resume, prompt routing, the evidence guard and the design check, and shipwright.py enforces the gates.</div></li>
         <li><h3><span class="q">How do I make Claude Code write a failing test first?</span></h3><div class="a" id="a3">Install Shipwright and ask for the fix or feature as usual. For features and bug fixes, shipwright.py refuses to mark the item verified until a red run, a test that failed, is recorded during the build.</div></li>
-        <li><h3><span class="q">Why does Claude Code say “done” when tests still fail?</span></h3><div class="a" id="a4">An AI coding agent's report is not evidence. Shipwright moves the check into a script: every planned check must pass against the current code, and evidence is tied to a fingerprint of that code, so a pass recorded before the last change stops counting.</div></li>
+        <li><h3><span class="q">Why does Claude Code say “done” when tests still fail?</span></h3><div class="a" id="a4">An AI coding agent's report is not evidence. Shipwright moves the check into a script: every planned check must pass against the current code, and in a git repo evidence is tied to a fingerprint of that code, so a pass recorded before the last change stops counting.</div></li>
         <li><h3><span class="q">Will it slow down small tasks?</span></h3><div class="a" id="a5">Small, clear work takes the short path: a short plan, a failing test, the fix, and evidence. Oversized or high-risk “small” items are pushed into review.</div></li>
-        <li><h3><span class="q">Does it trigger on every message?</span></h3><div class="a" id="a6">No. Questions, explanations, read-only requests, exact one-line edits and slash commands get nothing. The always-on cost is the skill and agent descriptions; a short routing note is added only to prompts that need it.</div></li>
+        <li><h3><span class="q">Does it trigger on every message?</span></h3><div class="a" id="a6">No. Questions, explanations, read-only requests, exact one-line edits and slash commands get nothing. The always-on cost is the skill and agent descriptions, plus a one-line resume note in projects that use Shipwright; a short routing note is added only to prompts that need it.</div></li>
         <li><h3><span class="q">Does it check my code against CLAUDE.md and AGENTS.md?</span></h3><div class="a" id="a7">Yes. On every size-M review, the rules reviewer checks the diff against AGENTS.md, CLAUDE.md, the conventions and pitfalls recorded in .shipwright/context.md, and accepted decision records.</div></li>
-        <li><h3><span class="q">Does it catch scope creep?</span></h3><div class="a" id="a8">The intent reviewer flags work nobody asked for, and in a git repo the verified gate refuses files changed outside the plan.</div></li>
-        <li><h3><span class="q">How is it different from plan mode?</span></h3><div class="a" id="a9">Shipwright's plans are files in .shipwright/ with Given/When/Then acceptance criteria and planned checks. Approval hashes the intent so later edits are caught, and any later session can resume the item from its status.</div></li>
+        <li><h3><span class="q">Does it catch scope creep?</span></h3><div class="a" id="a8">The intent reviewer flags work nobody asked for, and in a git repo the verified gate refuses changed files that the plan does not name.</div></li>
+        <li><h3><span class="q">How is it different from plan mode?</span></h3><div class="a" id="a9">Shipwright's plans are files in .shipwright/ with planned checks, and feature plans add Given/When/Then acceptance criteria. Approval hashes the intent so later edits are caught, and any later session can resume the item from its status.</div></li>
         <li><h3><span class="q">What is the expert council?</span></h3><div class="a" id="a10">For hard-to-reverse decisions, up to five senior personas (architect, AI engineer, staff engineer, designer and red team) debate in three anonymized rounds, then an independent judge scores the options. The dissent is kept in decision.md.</div></li>
         <li><h3><span class="q">Can it make Word, PDF, PowerPoint and Excel files?</span></h3><div class="a" id="a11">Yes. Requests for a .docx, .pdf, .pptx or .xlsx file, or a codebase explainer video, skip the plan and follow the bundled guide. The Word, PowerPoint, Excel and video guides come with their own checks (validate, recalculate, render).</div></li>
         <li><h3><span class="q">What else is inside?</span></h3><div class="a" id="a12">173 specialist guides in 11 categories: UI and design, coding practice, debugging, testing, security, backend and infrastructure, mobile, AI and ML, integrations, product building, and documents and media. They cost nothing until a phase opens one.</div></li>
         <li><h3><span class="q">Can it run unattended?</span></h3><div class="a" id="a13">Yes. In auto mode there are no checkpoints: judgment calls are logged as rulings you can overturn, and a real gap in intent blocks only that item while work moves to the next one.</div></li>
         <li><h3><span class="q">Does it commit or push my code?</span></h3><div class="a" id="a14">No. It commits only if you ask or your project's instructions say to, and it never pushes unless asked.</div></li>
-        <li><h3><span class="q">Where is my data stored?</span></h3><div class="a" id="a15">In .shipwright/ in your project: plans, decisions, signed evidence and logs. Commit it to share with your team, or add it to .gitignore to keep it local.</div></li>
+        <li><h3><span class="q">Where is my data stored?</span></h3><div class="a" id="a15">In .shipwright/ in your project: plans, decisions, signed evidence and logs. Commit it to share with your team (teammates who check the signed evidence need the same key, set with SHIPWRIGHT_KEY_FILE), or add it to .gitignore to keep it local.</div></li>
         <li><h3><span class="q">Can the gates be bypassed?</span></h3><div class="a" id="a16">They stop mistakes and casual shortcuts, not a determined person with shell access. The signing key sits on your machine, and a named approver records who approved rather than proving it.</div></li>
-        <li><h3><span class="q">Which platforms does it run on?</span></h3><div class="a" id="a17">macOS is tested natively (Intel under Rosetta) and Linux with the full test suite in Docker. Windows is tested under Wine, not yet on a real Windows machine, and Claude Code there needs Git Bash for the hooks.</div></li>
-        <li><h3><span class="q">Is it free and open source?</span></h3><div class="a" id="a18">Yes. Shipwright is free and MIT licensed. Some bundled guides, including the four document guides (docx, pdf, pptx, xlsx), come from other projects and keep their own Apache-2.0 licence.</div></li>
+        <li><h3><span class="q">Which platforms does it run on?</span></h3><div class="a" id="a17">macOS is tested natively (Intel under Rosetta) and Linux with the full test suite in Docker. On Windows the engine and core workflow are tested under Wine, not yet on a real Windows machine, and Claude Code there needs Git Bash for the hooks.</div></li>
+        <li><h3><span class="q">Is it free and open source?</span></h3><div class="a" id="a18">Yes. Shipwright is free, and all of its source is on GitHub.</div></li>
       </ul>
       <div class="pane" id="faq-pane" aria-hidden="true"></div>
     </div>
@@ -711,7 +729,7 @@ span.q { color: var(--ink); cursor: default; }
     <h2 id="close-title">Install the Claude Code plugin</h2>
     <p class="close-line">Paste this into Claude Code, then restart it.</p>
     <div class="call close-call"><pre><code>/plugin install shipwright --marketplace faizankhan789/Shipwright</code></pre><button class="btn btn-primary" type="button" data-copy="/plugin install shipwright --marketplace faizankhan789/Shipwright">Copy install command</button></div>
-    <p class="copy-status js-only" role="status"></p>
+    <p class="copy-status" role="status"></p>
     <p class="after muted">Then ask for something to be built or fixed. Shipwright starts on its own. From a terminal: <code>claude plugin install shipwright --marketplace faizankhan789/Shipwright</code></p>
   </section>
 </main>
@@ -722,84 +740,105 @@ span.q { color: var(--ink); cursor: default; }
     <a href="https://github.com/faizankhan789/Shipwright">GitHub</a>
     <a href="https://github.com/faizankhan789/Shipwright#readme">README</a>
     <a href="llms.txt">llms.txt</a>
-    <a href="https://github.com/faizankhan789/Shipwright/blob/main/LICENSE">Licence: MIT, some guides Apache-2.0</a>
   </nav>
   <p class="right muted">© 2026 Faizan Khan · no trackers</p>
-  <p class="credits muted">Pictures: <a href="https://www.metmuseum.org/art/collection/search/381305">“Men Caulking the Hull of a Ship”</a> by Reinier Nooms, public domain (CC0), via The Metropolitan Museum of Art; <a href="https://www.rawpixel.com/image/10025127/two-large-ships-under-construction-artsay">“Two Large Ships Under Construction”</a> by N. Artsay, CC0, via rawpixel.</p>
+  <p class="credits muted">Pictures: <a href="https://www.metmuseum.org/art/collection/search/381305">“Men Caulking the Hull of a Ship”</a> by Reinier Nooms, via The Metropolitan Museum of Art; <a href="https://www.rawpixel.com/image/10025127/two-large-ships-under-construction-artsay">“Two Large Ships Under Construction”</a> by N. Artsay, via rawpixel.</p>
 </footer>
 
 <script>
 (function () {
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var wideQuery = window.matchMedia("(min-width: 901px)");
-  var wide = function () { return wideQuery.matches; };
-  // each widget runs on its own, so one failure cannot take the rest of the page with it
-  function part(fn) { try { fn(); } catch (e) { root.classList.add("reveal-all"); } }
+  // one breakpoint query shared with the CSS (max-width: 900px), so fractional widths agree
+  var narrowQuery = window.matchMedia("(max-width: 900px)");
+  var wide = function () { return !narrowQuery.matches; };
+  function onBreakpoint(fn) { if (narrowQuery.addEventListener) narrowQuery.addEventListener("change", fn); else narrowQuery.addListener(fn); }
+  // each widget turns itself on (class name-on) once it is wired. The head turns the two hero widgets on
+  // early, because their wired and no-script layouts match, so the first screen never jumps. A widget
+  // that throws turns itself off and keeps its no-script form: each one looks everything up first and
+  // changes the page last. If this script never finishes, the head shows everything once parsing ends.
+  function part(name, fn) {
+    try { fn(); root.classList.add(name + "-on"); } catch (e) { root.classList.remove(name + "-on"); root.classList.add("reveal-all"); }
+  }
+  function announce(el, text) { el.textContent = ""; setTimeout(function () { el.textContent = text; }, 60); }
 
   // copy buttons: feedback next to the button; on failure select the command and say where it is
-  part(function () {
-    document.querySelectorAll("[data-copy]").forEach(function (btn) {
-      btn.dataset.label = btn.textContent;
-      var scope = btn.closest(".copy-scope") || document.getElementById("install");
+  part("copy", function () {
+    var statuses = document.querySelectorAll(".copy-status");
+    var wired = Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).map(function (btn) {
+      var scope = btn.closest(".copy-scope");
+      if (!scope || !scope.querySelector(".copy-status") || !scope.querySelector("code")) throw new Error("copy scope");
+      return [btn, scope];
+    });
+    wired.forEach(function (pair) {
+      var btn = pair[0], scope = pair[1];
       var status = scope.querySelector(".copy-status");
+      var name = btn.getAttribute("aria-label");
+      btn.dataset.label = btn.textContent;
       var timer;
-      function say(text) { if (status) status.textContent = text; }
+      function clearAll() { statuses.forEach(function (s) { s.textContent = ""; }); }
       function fallback() {
-        var target = scope.querySelector("pre code") || document.querySelector("#install pre code");
-        var away = !scope.contains(target);
-        if (away) target.scrollIntoView({ block: "center" });
+        var target = scope.querySelector("code");
         var range = document.createRange(); range.selectNodeContents(target);
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-        var near = target.closest(".copy-scope");
-        var s = near && near.querySelector(".copy-status");
-        var msg = "Copying is blocked here, so the command is selected. Copy it from there.";
-        if (s) s.textContent = msg;
-        if (away) say("The command is selected in the Install section below.");
-        else if (!s) say(msg);
+        clearAll();
+        announce(status, "Copying is blocked here, so the command is selected. Copy it with your keyboard or the copy menu.");
+        clearTimeout(timer);
+        timer = setTimeout(function () { status.textContent = ""; }, 10000);
+      }
+      function done() {
+        btn.style.minWidth = btn.offsetWidth + "px";
+        btn.textContent = "Copied";
+        if (name) btn.setAttribute("aria-label", "Copied");
+        clearAll();
+        announce(status, "Copied. Paste it into Claude Code and restart it.");
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          btn.textContent = btn.dataset.label; btn.style.minWidth = ""; status.textContent = "";
+          if (name) btn.setAttribute("aria-label", name);
+        }, 4000);
       }
       btn.addEventListener("click", function () {
         var text = btn.getAttribute("data-copy");
-        var settled = false;
-        var done = function () {
-          if (settled) return; settled = true;
-          btn.style.minWidth = btn.offsetWidth + "px";
-          btn.textContent = "Copied";
-          say("Copied. Paste it into Claude Code and restart it.");
-          clearTimeout(timer);
-          timer = setTimeout(function () { btn.textContent = btn.dataset.label; btn.style.minWidth = ""; }, 1800);
-        };
-        var fail = function () { if (settled) return; settled = true; fallback(); };
+        var answered = false;
         try {
           if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            navigator.clipboard.writeText(text).then(done, fail);
-            setTimeout(fail, 2000); // a permission prompt left open never settles
-          } else { fail(); }
-        } catch (e) { fail(); }
+            // a late success (after a permission prompt) still wins over the fallback message
+            navigator.clipboard.writeText(text).then(function () { answered = true; done(); }, function () { if (!answered) { answered = true; fallback(); } });
+            setTimeout(function () { if (!answered) { answered = true; fallback(); } }, 3000);
+          } else { fallback(); }
+        } catch (e) { fallback(); }
       });
     });
   });
 
-  // hero terminal: the button walks through the gate, one step per press
-  part(function () {
+  // hero terminal: later steps are hidden until run; a status line says what each press showed
+  part("term", function () {
     var run = document.querySelector(".term-run");
+    var status = document.getElementById("term-status");
     var later = Array.prototype.slice.call(document.querySelectorAll(".term .step.later"));
-    if (!run) return;
+    if (!run || !status || !later.length) throw new Error("terminal");
+    var total = later.length + 1;
+    function label() {
+      var left = later.filter(function (s) { return s.classList.contains("later"); }).length;
+      run.textContent = left ? "Run step " + (total - left + 1) + " of " + total : "Start again";
+    }
     run.addEventListener("click", function () {
       var hidden = later.filter(function (s) { return s.classList.contains("later"); });
       if (hidden.length) {
         hidden[0].classList.remove("later");
-        if (!reduce) hidden[0].classList.add("shown");
-        if (hidden.length === 1) run.textContent = "Start again";
+        announce(status, "Step " + (total - hidden.length + 1) + " of " + total + " shown: " + hidden[0].getAttribute("data-say"));
       } else {
-        later.forEach(function (s) { s.classList.add("later"); s.classList.remove("shown"); });
-        run.textContent = "Run next step";
+        later.forEach(function (s) { s.classList.add("later"); });
+        announce(status, "Back to step 1 of " + total + ".");
       }
+      label();
     });
+    label();
   });
 
   // modes: the heading names both; the toggle swaps the sentence and the colour
-  part(function () {
+  part("mode", function () {
     var mode = document.querySelector(".mode");
     var texts = mode.querySelectorAll("[data-mode-text]");
     function setMode(m) {
@@ -814,16 +853,11 @@ span.q { color: var(--ink); cursor: default; }
   });
 
   // request tabs: roles are added here, so without JavaScript the panels are plain sections
-  part(function () {
+  part("tabs", function () {
     var tablist = document.querySelector(".tabs");
     var tabs = Array.prototype.slice.call(tablist.querySelectorAll(".tab"));
-    tablist.setAttribute("role", "tablist");
-    tabs.forEach(function (t) {
-      t.setAttribute("role", "tab");
-      var p = document.getElementById(t.getAttribute("aria-controls"));
-      p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", t.id); p.tabIndex = 0;
-    });
-    tablist.hidden = false;
+    var panels = tabs.map(function (t) { var p = document.getElementById(t.getAttribute("aria-controls")); if (!p) throw new Error("no panel"); return p; });
+    function orient() { tablist.setAttribute("aria-orientation", wide() ? "vertical" : "horizontal"); }
     function show(tab) {
       tabs.forEach(function (t) {
         var sel = t === tab;
@@ -843,19 +877,31 @@ span.q { color: var(--ink); cursor: default; }
         if (j !== null) { e.preventDefault(); tabs[j].focus(); show(tabs[j]); }
       });
     });
+    // visible changes last
+    tablist.setAttribute("role", "tablist");
+    tabs.forEach(function (t, i) {
+      t.setAttribute("role", "tab");
+      panels[i].setAttribute("role", "tabpanel"); panels[i].setAttribute("aria-labelledby", t.id); panels[i].tabIndex = 0;
+    });
     show(tabs[0]);
+    orient(); onBreakpoint(orient);
+    tablist.hidden = false;
   });
 
   // faq: questions become buttons here. Wide screens draw the picked answer in a side pane
   // (hidden from screen readers, which read the answer in place); phones get an accordion.
-  part(function () {
+  part("faq", function () {
     var pane = document.getElementById("faq-pane");
-    var qs = Array.prototype.slice.call(document.querySelectorAll("span.q")).map(function (span) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "q"; b.textContent = span.textContent;
+    if (!pane) throw new Error("no pane");
+    var pairs = Array.prototype.slice.call(document.querySelectorAll("span.q")).map(function (span) {
       var a = span.closest("li").querySelector(".a");
-      b.setAttribute("aria-controls", a.id); b.setAttribute("aria-expanded", "false");
-      span.parentNode.replaceChild(b, span);
+      if (!a || !a.id) throw new Error("no answer");
+      return [span, a];
+    });
+    var qs = pairs.map(function (pair) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "q"; b.textContent = pair[0].textContent;
+      b.setAttribute("aria-controls", pair[1].id); b.setAttribute("aria-expanded", "false");
       return b;
     });
     function answer(q) { return document.getElementById(q.getAttribute("aria-controls")); }
@@ -869,24 +915,32 @@ span.q { color: var(--ink); cursor: default; }
       q.addEventListener("click", function () {
         if (!wide() && open(q)) { q.setAttribute("aria-expanded", "false"); q.closest("li").classList.remove("open"); return; }
         pick(q);
+        // on phones the answer that closed above may pull this question up: keep it in view
+        if (!wide()) q.scrollIntoView({ block: "nearest" });
       });
       q.addEventListener("focus", function () { if (wide()) pick(q); });
     });
     // the pane always shows the expanded question; on wide screens one is always expanded
     function sync() { if (wide() && !qs.some(open)) pick(qs[0]); }
-    if (wideQuery.addEventListener) wideQuery.addEventListener("change", sync); else wideQuery.addListener(sync);
+    // visible changes last
+    pairs.forEach(function (pair, i) { pair[0].parentNode.replaceChild(qs[i], pair[0]); });
+    onBreakpoint(sync);
     sync();
   });
 
   // entrances below the fold; the head script reveals everything if this script never gets here
-  part(function () {
+  part("rise", function () {
     var items = document.querySelectorAll("[data-rise]");
+    // printing shows everything and loads the lazy pictures first
+    window.addEventListener("beforeprint", function () {
+      root.classList.add("reveal-all");
+      document.querySelectorAll("img[loading=lazy]").forEach(function (img) { img.loading = "eager"; });
+    });
     if (reduce || !("IntersectionObserver" in window)) { root.classList.add("reveal-all"); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
     items.forEach(function (el) { io.observe(el); });
-    window.addEventListener("beforeprint", function () { root.classList.add("reveal-all"); });
   });
   root.classList.add("ready");
 })();

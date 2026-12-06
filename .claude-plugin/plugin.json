@@ -1,6 +1,6 @@
 {
   "name": "shipwright",
-  "description": "Makes Claude Code prove work is done: sized plans, test-first builds (TDD), root-cause debugging, script-enforced gates, independent code review subagents, an expert council and 173 bundled guides, including Word, PDF, PowerPoint and Excel files and codebase explainer videos.",
+  "description": "Makes Claude Code prove work is done on features, bug fixes and refactors: sized plans, test-first builds (TDD), root-cause debugging, script-enforced gates, independent code review subagents, an expert council and 173 bundled guides for UI design, debugging, security, mobile, AI and making Word, PDF, PowerPoint, Excel and explainer-video files.",
   "version": "1.2.0",
   "author": {
     "name": "Faizan Khan"

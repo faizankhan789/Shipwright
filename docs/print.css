@@ -1,0 +1,24 @@
+/* print: black on white, one column, every answer, panel and step shown, controls hidden */
+:root { color-scheme: light !important; --section: 2rem !important; }
+html { background: #fff !important; }
+body, main, .gate, .mode, .term, .term-bar, .call, .steps li, .tab { background: none !important; }
+body *, body { color: #000 !important; }
+.top nav, .top-actions, .term-run, .seg, [data-copy], .copy-status, .tabs, .pane, .skip { display: none !important; }
+.panel[hidden], .mode-text p[hidden] { display: block !important; }
+.panel + .panel { margin-top: 1.5rem !important; }
+.a { display: block !important; position: static !important; width: auto !important; height: auto !important; margin: 0 !important; clip: auto !important; overflow: visible !important; white-space: normal !important; }
+.term .step.later { display: inline !important; }
+[data-rise] { opacity: 1 !important; transform: none !important; }
+.hero, .req-body, .faq-grid, .review-grid, .gate-in, .mode-in { display: block !important; }
+.calls-col { margin-left: 0 !important; max-width: none !important; }
+.gate, .mode { padding: 0.75rem 0 !important; }
+.call { border: 1px solid #000 !important; padding: 0.5rem 0.75rem !important; }
+.term { border: 1px solid #000 !important; }
+.term, .call, .steps li, .gate, .qs li, .lenses li { break-inside: avoid; }
+h1, h2, h3 { break-after: avoid; }
+.plate img { height: auto !important; max-height: 40vh !important; width: auto !important; max-width: 100% !important; filter: none !important; }
+.hero-actions a[href^="http"]::after, .foot a[href^="http"]::after, .credits a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+button.q::after { content: none !important; }
+.steps li, .tab, .gate-in { min-height: 0 !important; padding-block: 0.2rem !important; }
+.exchange + .exchange { margin-top: 1.5rem !important; }
+.calls h2 { margin-bottom: 1rem !important; }

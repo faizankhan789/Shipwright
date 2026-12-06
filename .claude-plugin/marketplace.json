@@ -8,7 +8,7 @@
     {
       "name": "shipwright",
       "source": "./",
-      "description": "Intent to verified, reviewed code: one skill, internal review/implementer/debugger/UI agents, bundled UI and coding guides.",
+      "description": "Makes Claude Code prove work is done on features, bug fixes and refactors: sized plans, test-first builds (TDD), root-cause debugging, script-enforced gates, independent code review subagents, an expert council and 173 bundled guides for UI design, debugging, security, mobile, AI and making Word, PDF, PowerPoint, Excel and explainer-video files.",
       "version": "1.2.0"
     }
   ]
