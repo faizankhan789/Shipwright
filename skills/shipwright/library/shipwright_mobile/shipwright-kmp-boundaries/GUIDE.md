@@ -3,7 +3,7 @@ name: kmp-boundaries
 description: Use when designing Kotlin Multiplatform boundaries — choosing between expect/actual, common interfaces with platform bindings, or separate platform screens. Covers platform services (clipboard, share, haptics, permissions, files, settings, sensors, biometrics), native SDKs, source-set hierarchies (commonMain, skikoMain, appleMain, androidMain), Compose Multiplatform interop, and capability granularity. Use whenever common code needs to reach a platform API and you're picking the boundary shape.
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Kotlin Multiplatform Boundary Design

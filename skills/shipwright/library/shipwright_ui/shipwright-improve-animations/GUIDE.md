@@ -3,7 +3,7 @@ name: improve-animations
 description: Survey a codebase's animation and motion code as a senior motion advisor, then produce a prioritized audit and self-contained implementation plans for other agents (or cheaper models) to execute. Read-only on source code — it plans improvements, it does not apply them. Use when the user asks to "improve the animations", "audit the motion", "make this app feel better", or wants a roadmap of animation fixes rather than a review of a single diff.
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Improving Animations

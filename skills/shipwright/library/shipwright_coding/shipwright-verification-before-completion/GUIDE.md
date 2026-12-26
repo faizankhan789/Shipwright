@@ -3,7 +3,7 @@ name: verification-before-completion
 description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Verification Before Completion

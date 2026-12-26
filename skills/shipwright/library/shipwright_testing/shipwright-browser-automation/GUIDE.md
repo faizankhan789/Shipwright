@@ -3,7 +3,7 @@ name: "browser-automation"
 description: "Use when the user asks to automate browser tasks, scrape websites, fill forms, capture screenshots, extract structured data from web pages, or build web automation workflows. NOT for testing — use playwright-pro for that."
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Browser Automation - POWERFUL

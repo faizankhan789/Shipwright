@@ -26,7 +26,7 @@ Renders custom UI inside the Stripe Dashboard using the Stripe UI toolkit. Runs 
 **Key constraints:**
 
 - React 17 only (not 18+)
-- Only `@stripe/ui-extension-sdk/ui` components — no Tailwind, HTML, or third-party UI libraries
+- Only `@stripe/ui-extension-sdk/ui` components — no Tailwind, HTML, or external UI libraries
 - Can’t access `window`, `document`, or `localStorage`
 - Must use the SDK’s Stripe API client (see canonical docs for initialization pattern)
 
@@ -64,7 +64,7 @@ Combines a UI extension with a backend server. The UI can show data from externa
 **How it works:**
 
 - UI extension in the Dashboard for user interaction
-- Backend server for data storage, third-party API calls, and webhook processing
+- Backend server for data storage, external API calls, and webhook processing
 - UI authenticates to the backend using `fetchStripeSignature`
 
 **Read:** all reference files
@@ -86,9 +86,9 @@ Lets your app change how Stripe processes billing or payments. Available types:
 
 **Availability:** Read the [extension-point catalog](https://docs.stripe.com/extensions/extension-points.md) and the selected interface’s product documentation. Use its current applicability, supported implementation types, and account access requirements. Don’t assume all interfaces are in private preview. Ask for access confirmation only if that interface requires it and access hasn’t already been established.
 
-### 5. Embedded apps — “embed a third-party Stripe App inside your platform” (private preview)
+### 5. Embedded apps — “embed a external Stripe App inside your platform” (private preview)
 
-For Connect platforms that want to surface third-party Stripe Apps (like QuickBooks, Xero, or Mailchimp) directly inside their own product.
+For Connect platforms that want to surface external Stripe Apps (like QuickBooks, Xero, or Mailchimp) directly inside their own product.
 
 **This is different from building an app.** Embedded apps are for platforms that want to *host* existing apps, not for building new ones.
 

@@ -79,7 +79,7 @@ Start from `node <skill-dir>/renderer/detect-style.mjs .`: it reads the repo's b
 | `step` | work the system does | accent | gear |
 | `decision` | a branch point; label as a question ("Is it valid?") | amber | branch |
 | `store` | database, file storage, cache | teal | database |
-| `external` | third-party service (dashed border) | grey | cloud |
+| `external` | external service (dashed border) | grey | cloud |
 | `ai` | LLM / ML model call | pink | sparkles |
 | `output` | the final result the business cares about | green | check |
 

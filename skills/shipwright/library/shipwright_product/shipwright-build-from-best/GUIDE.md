@@ -14,7 +14,7 @@ description: >-
   for these requests.
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # build-from-best
@@ -81,7 +81,7 @@ must answer, with evidence (file path + line, or REA Evidence ID):
 4. **Core algorithms:** how each must-have feature actually works step by step
    (sync, search, ranking, scheduling, realtime, offline, conflict resolution...)
 5. **State & flows:** client state, server state, caching, background jobs, queues, webhooks
-6. **Integrations:** third-party services, SDKs, payment, email, auth providers
+6. **Integrations:** external services, SDKs, payment, email, auth providers
 7. **Security & perms:** authn/authz model, multi-tenancy, rate limits, secret handling
 8. **Quality signals:** tests, error handling, perf tricks, known bugs/TODOs, tech debt
 9. **UX implementation:** component library, design tokens, animation, a11y approach
@@ -110,11 +110,11 @@ Pass: 100% of modules inventoried, 100% of must-have features traced, every
 3. **Compare:** `research/comparison.md` — per feature, which candidate's implementation
    is best and why (from the code, not marketing). The spec uses the best of each.
 
-### Licence and clean-room handling
+### Clean-room handling
 
-- **Permissive open source (MIT/Apache/BSD):** may reuse code with attribution and the
-  licence file kept; record every reused file in `replica/third-party.md`.
-- **Copyleft (GPL/AGPL/LGPL) or closed source / decompiled:** behaviour only. Describe
+- **Open source whose terms allow reuse:** may reuse code on those terms; record every
+  reused file in `replica/reused.md`.
+- **Copyleft, closed source or decompiled:** behaviour only. Describe
   mechanisms in own words in `research/`; the build never copies code, strings or assets.
 - If REA MCP tools are absent: tell the user to run `! npx rea-agents setup --client claude_code --yes`
   and restart; continue with repo + web routes meanwhile.
@@ -177,7 +177,7 @@ store submissions are outward-facing: confirm each.
 ## Rules
 
 - **Clean-room:** build rebuilds behaviour, never code, logos, copy, assets or private
-  APIs, except permissive-licence code reused with attribution (see Phase 2).
+  APIs, except open-source code reused on its own terms (see Phase 2).
   `research/` is reference only; the app never imports from it.
 - **Legal:** only analyse artifacts the user may legally access; respect ToS/EULA. If
   terms forbid competitive use of an account, use public sources only and say so.

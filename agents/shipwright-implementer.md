@@ -99,7 +99,7 @@ If you wrote code before its test, delete it and start from the test.
 
 ## When a test is truly impossible
 
-Examples: pure styling, a third-party UI you can't drive, infrastructure config. Say so in the
+Examples: pure styling, a external UI you can't drive, infrastructure config. Say so in the
 plan's Verification section and name the check that replaces the test, such as a screenshot
 review, a dry run, or a schema validation. Never skip a test silently.
 

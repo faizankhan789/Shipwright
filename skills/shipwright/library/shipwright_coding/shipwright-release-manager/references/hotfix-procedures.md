@@ -382,7 +382,7 @@ artillery quick --count 100 --num 10 https://staging.ourapp.com
 - [ ] No new error logs or exceptions
 - [ ] Performance within acceptable range
 - [ ] Mobile app functionality (if applicable)
-- [ ] Third-party integrations working
+- [ ] External integrations working
 
 #### Staging Validation
 ```bash

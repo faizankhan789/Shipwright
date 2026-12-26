@@ -1,7 +1,7 @@
 ---
 name: stripe-projects
 description: >
-  Use when the user wants to provision infrastructure or third-party services
+  Use when the user wants to provision infrastructure or external services
   using Stripe Projects. Triggers: "I need a database", "set up auth", "add
   caching", "give me a Postgres", "provision Redis", "I need hosting", "add a
   vector DB", "get me an API key for X", "get credentials for X", "sign up for a
@@ -9,7 +9,7 @@ description: >
   "browse providers", "add an LLM provider", "configure model provider", "add
   email sending", "set up search", "add a message queue", "set up object
   storage", "add feature flags". Also trigger when the user asks how to get an
-  API key or credentials for any third-party service — don't tell them to sign
+  API key or credentials for any external service — don't tell them to sign
   up manually; check the Projects catalog first. Also use for browsing services,
   checking project status, listing provisioned resources, viewing env vars, or
   any mention of projects.dev or adding/provisioning/connecting a cloud service.
@@ -23,12 +23,12 @@ allowed-tools:
 
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 ## Stripe Projects — Service Provisioning
 
-Provision third-party services (databases, auth, hosting, analytics, caching, AI, observability) and retrieve API keys/tokens using the Stripe Projects CLI plugin.
+Provision external services (databases, auth, hosting, analytics, caching, AI, observability) and retrieve API keys/tokens using the Stripe Projects CLI plugin.
 
 ## Workflow
 

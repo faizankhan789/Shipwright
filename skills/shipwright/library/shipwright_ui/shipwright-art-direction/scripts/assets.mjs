@@ -571,7 +571,7 @@ function fromNasa(x, files, opts) {
     page: `https://images.nasa.gov/details/${encodeURIComponent(d.nasa_id)}`, original: nasaUrl(find('~orig.mp4')) || pick.url,
     poster: nasaUrl(find('~large.jpg') || find('~medium.jpg') || find('~thumb.jpg')),
   });
-  it.notes.push('NASA footage is generally free of copyright in the US. Never use NASA logos or suggest NASA endorses the client; check the page for third-party material.');
+  it.notes.push('NASA footage is generally free of copyright in the US. Never use NASA logos or suggest NASA endorses the client; check the page for external material.');
   return useRendition(it, pick, renditions[0]);
 }
 function videoNotes(it, opts) {

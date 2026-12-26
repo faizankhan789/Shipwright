@@ -7,7 +7,6 @@ and transitive dependencies, checks against built-in vulnerability databases,
 and provides comprehensive security analysis with actionable recommendations.
 
 Author: Claude Skills Engineering Team
-License: MIT
 """
 
 import json

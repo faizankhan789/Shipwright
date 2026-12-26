@@ -63,7 +63,7 @@ Follow the calls from the entry point forward with `G calls <entry or function> 
 - **Evidence**: `` `path/to/file.ext:line` `exact code from that line` ``. Copy the code from the file; never retype it from memory. Use `:42-58` for a range. The quote must be the distinctive part of the line (8+ characters), e.g. `` `if (amount > LIMIT)` ``, not `` `if` ``. The `path:line` form in backticks is reserved for code references; write hostnames and ports without backticks. If the code itself contains backticks (template literals), wrap the quote in double backticks: ``` ``const url = `${base}/pay` `` ```.
 - **What it does**: one technical line, plus one plain-language line a CEO would understand.
 - **In and out**: the data that arrives and the data that leaves.
-- **External systems** touched: DB tables, caches, queues, third-party APIs, LLMs, storage buckets, email/SMS.
+- **External systems** touched: DB tables, caches, queues, external APIs, LLMs, storage buckets, email/SMS.
 - **Branches**: every place the flow can go more than one way. Give each an id `B<n>` and mention it in the step as `Branch B<n>: ...`. These are the "multiple options" and they must all be captured:
   - `if` / `switch` / pattern matches that change *where data goes* (not trivial guards)
   - validation failures and error handlers, `try`/`catch` paths that change the outcome

@@ -8,7 +8,6 @@ and risk matrices.
 
 Author: Migration Architect Skill
 Version: 1.0.0
-License: MIT
 """
 
 import json

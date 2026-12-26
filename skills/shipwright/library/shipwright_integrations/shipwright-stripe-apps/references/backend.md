@@ -7,7 +7,7 @@ You need a backend if your app needs to:
 - Store data long-term (user preferences, linked accounts, custom records)
 - Call APIs that require server-side secrets (API keys that can’t be in the browser)
 - Run logic when the user isn’t in the Dashboard (webhooks, scheduled jobs)
-- Call third-party services securely (email providers, CRMs, spreadsheet APIs)
+- Call external services securely (email providers, CRMs, spreadsheet APIs)
 - Perform actions that take longer than the UI can wait for
 
 **You don’t need a backend if:**
@@ -91,7 +91,7 @@ declarations:
   stripe_api_access:
     permissions:
       - permission: secret_write
-        purpose: Store third-party credentials for the app
+        purpose: Store external credentials for the app
 ```
 
 ### Implementation

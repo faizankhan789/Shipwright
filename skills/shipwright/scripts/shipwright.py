@@ -735,7 +735,7 @@ def scope_creep(root: Path, fm: dict, body: str) -> list[str]:
     secs = sections(body)
     named = " ".join(secs.get(n, "") for n in ("Tasks", "Code Map", "Implementation Notes", "Verification"))
     # a folder declared in Tasks, Code Map or Implementation Notes (`path/`, ending in a slash) covers every file
-    # under it, e.g. a vendored guide; Verification commands such as `pytest tests/` do not count
+    # under it, e.g. a bundled guide; Verification commands such as `pytest tests/` do not count
     declared = " ".join(secs.get(n, "") for n in ("Tasks", "Code Map", "Implementation Notes"))
     folders = re.findall(r"[\w.@~-][\w./@~-]*/(?=[`\s),;]|$)", declared)
     return [f for f in changed_files(root, fm.get("baseline", ""))

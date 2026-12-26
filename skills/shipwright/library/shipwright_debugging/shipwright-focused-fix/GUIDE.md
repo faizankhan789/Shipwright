@@ -3,7 +3,7 @@ name: "focused-fix"
 description: "Use when the user asks to fix, debug, or make a specific feature/module/area work end-to-end. Triggers: 'make X work', 'fix the Y feature', 'the Z module is broken', 'focus on [area]'. Not for quick single-bug fixes — this is for systematic deep-dive repair across all files and dependencies."
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Focused Fix — Deep-Dive Feature Repair
@@ -97,7 +97,7 @@ Trace every connection this feature has to the rest of the codebase.
    - Config files referenced
    - Database models/schemas used
    - API endpoints called
-   - Third-party packages imported
+   - External packages imported
 
 **OUTBOUND (what imports this feature):**
 1. Search the entire codebase for imports from this feature folder
@@ -155,7 +155,7 @@ Systematically check for problems. Run ALL of these checks:
 **CONFIGURATION:**
 - [ ] Verify all config files this feature depends on are valid
 - [ ] Check for mismatches between development and production configs
-- [ ] Verify third-party service credentials are valid (if testable)
+- [ ] Verify external service credentials are valid (if testable)
 
 **ROOT-CAUSE CONFIRMATION:**
 For each CRITICAL issue found, confirm root cause before adding it to the fix list:

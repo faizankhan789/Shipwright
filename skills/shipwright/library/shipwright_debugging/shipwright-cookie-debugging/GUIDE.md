@@ -1,9 +1,9 @@
 ---
 name: cookie-debugging
-description: Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or third-party cookie/SameSite/Partitioned cookie warnings.
+description: Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or cross-site cookie/SameSite/Partitioned cookie warnings.
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 ## Core Concepts
@@ -75,7 +75,7 @@ To verify that no non-essential or tracking cookies are set before consent or wh
    ```
 2. **Record Baseline Cookies**: Before interacting with the banner, run `evaluate_script` with `async () => await cookieStore.getAll()`.
 3. **Inspect Premature Network Requests & Issues**:
-   - Call `list_network_requests` to ensure no third-party tracking beacons fired before consent.
+   - Call `list_network_requests` to ensure no external tracking beacons fired before consent.
    - Call `list_console_messages` with `types: ["issue"]` to check for tracking warnings.
 4. **Interact with Consent Banner**:
    - Capture snapshot with `take_snapshot` to locate the "Decline" or "Reject All" button `uid`.
@@ -103,10 +103,10 @@ To verify that no non-essential or tracking cookies are set before consent or wh
      ```
    - Check for `CookieIssue` entries, such as:
      - `SameSiteNoneInsecure`: `SameSite=None` without `Secure`.
-     - `ThirdPartyCookiePhaseout`: Third-party cookie blocked or restricted.
+     - `ThirdPartyCookiePhaseout`: Cross-site cookie blocked or restricted.
      - `SchemefulSameSite`: Cross-scheme cookie issues.
      - `PartitionedCookies`: Invalid CHIPS partitioning attributes.
-2. **Deep Audit: Lighthouse Third-Party Cookies**:
+2. **Deep Audit: Lighthouse Cross-Site Cookies**:
    - Run `lighthouse_audit` with `mode: "navigation"` (omit `outputDirPath` to use the default temporary files, or specify a directory within the workspace).
    - **Extract the specific cookie audit** from the returned `report.json` path without loading the full report into context:
      ```bash

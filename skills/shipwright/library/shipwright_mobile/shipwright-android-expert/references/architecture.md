@@ -583,7 +583,7 @@ Hilt provides **compile-time DI** across features and core modules: `@Module` / 
 
 **`@Binds` vs `@Provides`:**
 - **`@Binds`** - `abstract` method in a module; map an interface to an `@Inject`-constructable implementation (Hilt generates the binding).
-- **`@Provides`** - you construct the instance (`OkHttpClient.Builder()`, `DataStoreFactory.create`, third-party SDKs). See **Hilt NetworkModule** and **DataStore** `#### Hilt Setup` in this Data Layer for real `@Provides` examples.
+- **`@Provides`** - you construct the instance (`OkHttpClient.Builder()`, `DataStoreFactory.create`, external SDKs). See **Hilt NetworkModule** and **DataStore** `#### Hilt Setup` in this Data Layer for real `@Provides` examples.
 
 **Scopes (match real lifetime):**
 

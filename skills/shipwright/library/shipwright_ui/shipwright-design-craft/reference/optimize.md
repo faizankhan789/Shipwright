@@ -171,7 +171,7 @@ const observer = new IntersectionObserver((entries) => {
 - Combine small files
 - Use SVG sprites for icons
 - Inline small critical assets
-- Remove unused third-party scripts
+- Remove unused external scripts
 
 **Optimize APIs**:
 - Use pagination (don't load everything)

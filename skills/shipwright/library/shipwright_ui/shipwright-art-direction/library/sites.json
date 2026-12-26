@@ -5102,9 +5102,9 @@
    "direct"
   ],
   "archetype": "grid-index",
-  "hero": "The whole viewport is a black field tiled with white pixel icons, each drawn about 50px on a 112px pitch, nine rows deep; alternate rows shift half a cell so it reads as a brick pattern, and icons at the edges are cropped. There is no header. A white square-cornered card, 795×170px, is docked bottom-centre: a two-line 24px semibold sentence left, a black rectangular button right, a row of five grey links below. A third-party badge floats top-right. This single screen is the entire page.",
+  "hero": "The whole viewport is a black field tiled with white pixel icons, each drawn about 50px on a 112px pitch, nine rows deep; alternate rows shift half a cell so it reads as a brick pattern, and icons at the edges are cropped. There is no header. A white square-cornered card, 795×170px, is docked bottom-centre: a two-line 24px semibold sentence left, a black rectangular button right, a row of five grey links below. An external badge floats top-right. This single screen is the entire page.",
   "type": "Inter 600 at 24px, -0.02em, for the one sentence; Inter 16px semibold grey for links and button. Nothing exceeds 1.7vw — the pixel icons, not type, are the display element.",
-  "colour": "#000000 #ffffff #9a9a9a #ff6154 — Strict black and white: white icons on black, black text on a white card, grey for secondary links. The only colour is the coral third-party badge.",
+  "colour": "#000000 #ffffff #9a9a9a #ff6154 — Strict black and white: white icons on black, black text on a white card, grey for secondary links. The only colour is the coral external badge.",
   "imagery": "About ninety visible pixel icons, each an 8×8 bitmap drawn at 50px in pure white with hard edges, tiled full-bleed and cropped at the viewport edges.",
   "layout": "One viewport, no scroll. A staggered icon grid fills the frame edge to edge; all words live in one docked card. On mobile the card becomes a full-width white block with a full-width button.",
   "sections": [
@@ -7393,7 +7393,7 @@
   "hero": "Peach field. A floating pill navigation bar about 72% of the viewport wide sits 40px from the top: script wordmark with campfire mascot at left, three links and an orange outlined pill button at right. Below, a two-column split. The left 45% holds a three-line bold sans headline at about 2.8vw, a three-line paragraph, then a wide white email pill with thick black outline and an orange arrow button inside its right end. On the right, two illustrated badge cards hang on orange lanyard straps that run off the top edge behind the nav, tilted against each other. A tan logo marquee runs edge to edge along the bottom.",
   "type": "Degular in bold for headings and regular for body, sentence case, no tracking; hero headline about 40px against 20px body, section titles 64px and centred. A brush-script wordmark and a hand-lettered marker face (faveHandPro) on each coupon's value label supply the personality.",
   "colour": "#fff1e8 #fdd4b5 #ffffff #f6871f #111111 #d9a67e — Everything lives in one orange family: pale peach page, deeper peach panels, saturated orange only on buttons and lanyards, black outlines for structure. Partner logos keep their own colours inside white cards.",
-  "imagery": "Flat vector illustration with thick black outlines: lanyard badges, campfire mascot, yellow starburst stickers. Otherwise third-party logos, tan-tinted in the marquee and full colour inside cards. No photography.",
+  "imagery": "Flat vector illustration with thick black outlines: lanyard badges, campfire mascot, yellow starburst stickers. Otherwise external logos, tan-tinted in the marquee and full colour inside cards. No photography.",
   "layout": "The hero is a left-anchored split; everything after is a centred heading over a three-column grid of identical coupon cards repeated for about seven screens, the first group wrapped in a wide rounded peach panel. The closing panel returns to a split.",
   "sections": [
    {

@@ -8,10 +8,10 @@ description: >
   API 31+), android.graphics.pdf.component. Covers the version gate, the
   open-edit-write workflow, and the id/render-flag/save contracts. Not for
   display-only PdfViewerFragment work, PdfDocument creation-from-scratch, form
-  filling, or third-party PDF SDKs (iText, PDFBox, PSPDFKit).
+  filling, or external PDF SDKs (iText, PDFBox, PSPDFKit).
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Platform PDF annotation & page-object editing
@@ -22,7 +22,7 @@ guide's PDF surface is `PdfViewerFragment`, which explicitly does **not**
 support edit mode and hands annotation off to other apps via an
 `android.intent.action.ANNOTATE` intent
 [kb://android/develop/ui/views/layout/pdf/implement-pdf-viewer]. Do not
-conclude "use a third-party library" for annotation work before applying the
+conclude "use an external library" for annotation work before applying the
 version gate below.
 
 ## The version gate (decide the entry point first)
@@ -130,5 +130,5 @@ Creating PDFs from scratch (`PdfDocument` canvas API), form filling
 (`applyEdit`, API 35), text extraction/search, and embedding a viewer UI
 (`PdfViewerFragment` — display-only
 [kb://android/develop/ui/views/layout/pdf/implement-pdf-viewer]) are separate
-surfaces; third-party SDKs remain the answer only below the version gate or
+surfaces; external SDKs remain the answer only below the version gate or
 for annotation types the component API doesn't model.

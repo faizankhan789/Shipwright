@@ -3,12 +3,11 @@ name: shipwright-surgical-coding
 description: Use when writing, reviewing, or committing code to enforce Shipwright's 4 coding principles — surface assumptions before coding, keep it simple, make surgical changes, define verifiable goals. Triggers on "review my diff", "check complexity", "am I overcomplicating this", "surgical check", "before I commit", or any code quality concern where the LLM might be overcoding.
 context: fork
 version: 2.9.0
-license: MIT
 tags: [code-quality, discipline, surgical, simplicity, surgical-changes, anti-patterns, review]
 compatible_tools: [claude-code, codex-cli, cursor, antigravity, opencode, gemini-cli]
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Shipwright Coder — Active Coding Discipline

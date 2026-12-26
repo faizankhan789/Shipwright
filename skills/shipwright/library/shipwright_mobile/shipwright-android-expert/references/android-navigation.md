@@ -1680,7 +1680,7 @@ Required: log deep-link attempts for anomaly detection ([crashlytics.md](crashly
 
 Use HTTPS App Links for production ingress. Use a custom scheme (`myapp://`) only when:
 
-- The OAuth library or third-party SDK requires a non-HTTPS redirect URI.
+- The OAuth library or external SDK requires a non-HTTPS redirect URI.
 - A vendor-internal IPC link must reach a sibling app on the same device.
 - Internal QA shortcuts that never ship to production.
 

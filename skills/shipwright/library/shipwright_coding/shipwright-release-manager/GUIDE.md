@@ -3,7 +3,7 @@ name: "release-manager"
 description: "Use when the user asks to plan releases, manage changelogs, coordinate deployments, create release branches, or automate versioning."
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Release Manager
@@ -266,7 +266,7 @@ else:
 - [ ] Security review completed for sensitive changes
 - [ ] Performance testing passed thresholds
 - [ ] Internationalization strings updated
-- [ ] Third-party integrations validated
+- [ ] External integrations validated
 
 #### Quality Gates
 - [ ] Unit test coverage ≥ 85%
@@ -321,7 +321,7 @@ else:
 - Performance metrics tracking
 - User experience monitoring
 - Business metrics validation
-- Third-party service integration health
+- External service integration health
 
 ### Hotfix Procedures
 

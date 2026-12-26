@@ -7,12 +7,11 @@ description: >
   Stack-agnostic. Use for "run ship gate", "am I ready to ship",
   "pre-launch audit", "can I deploy", "push to production", "go live
   checklist", "preflight check". Not for CI/CD setup or infra provisioning.
-license: MIT
 metadata:
   version: 1.0.0
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Ship Gate

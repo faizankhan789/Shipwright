@@ -32,7 +32,7 @@ What would you like your app to do? Pick the option that sounds closest:
 - Option 3: Full-stack app. Resolve any unanswered UI and audience questions. Read `ui-extensions.md`, `backend.md`, `authentication.md`, `webhooks.md`, and `workflow.md`. Load other references only when their corresponding task applies.
 - Option 4: App-as-authentication. Read `authentication.md`, `workflow.md`.
 - Option 5: Extension interfaces. Read the [extension-point catalog](https://docs.stripe.com/extensions/extension-points.md) and the selected interface’s product documentation for applicability, supported implementation types, and current access requirements. Ask about access only if the documentation requires it and access hasn’t already been established.
-- Option 6: Ask a follow-up question: “What problem are you trying to solve? For example: tracking sales, notifying customers, connecting a third-party tool?”
+- Option 6: Ask a follow-up question: “What problem are you trying to solve? For example: tracking sales, notifying customers, connecting an external tool?”
 
 ### Question 2 — Where do you want your app to appear? (only if UI)
 
@@ -92,7 +92,7 @@ Will your app need to:
 
 1. Remember settings or store information (for example: a user's login for another service,
    preferences, or data not already in Stripe)
-2. Talk to another service (for example: send emails, update a spreadsheet, call a third-party API)
+2. Talk to another service (for example: send emails, update a spreadsheet, call a external API)
 3. No — it will only show Stripe data
 ```
 

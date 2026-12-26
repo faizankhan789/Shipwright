@@ -1,14 +1,13 @@
 ---
 name: "terraform-patterns"
 description: "Terraform infrastructure-as-code agent skill and plugin for Claude Code, Codex, Gemini CLI, Cursor, OpenClaw. Covers module design patterns, state management strategies, provider configuration, security hardening, policy-as-code with Sentinel/OPA, and CI/CD plan/apply workflows. Use when: user wants to design Terraform modules, manage state backends, review Terraform security, implement multi-region deployments, or follow IaC best practices."
-license: MIT
 metadata:
   version: 1.0.0
   category: engineering
   updated: 2026-03-15
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Terraform Patterns
@@ -711,28 +710,6 @@ inputs = {
 
 - **Yes**: 3+ environments with identical module structure, shared backend config, or cross-module dependencies.
 - **No**: Single environment, small team, or simple directory-based isolation already works. Terragrunt adds a learning curve and another binary to manage.
-
----
-
-## Installation
-
-### One-liner (any tool)
-```bash
-git clone https://github.com/alirezarezvani/claude-skills.git
-cp -r claude-skills/engineering/terraform-patterns ~/.claude/skills/
-```
-
-### Multi-tool install
-```bash
-./scripts/convert.sh --skill terraform-patterns --tool codex|gemini|cursor|windsurf|openclaw
-```
-
-### OpenClaw
-```bash
-clawhub install terraform-patterns
-```
-
----
 
 ## Related Skills
 

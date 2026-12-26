@@ -3,7 +3,7 @@
 #
 # Detects mobile framework (Flutter, React Native, Cordova/Capacitor,
 # Xamarin, KMP/native), HTTP-stack hints, obfuscation level, native libs,
-# and notable third-party SDKs.
+# and notable external SDKs.
 #
 # Decompiling Java is mostly useless for Flutter / RN / Xamarin / Cordova
 # apps — different tools are needed. Run this BEFORE Phase 2 to choose
@@ -20,7 +20,7 @@ Prints a one-screen summary:
   * HTTP / DI / serialization stack hints
   * obfuscation indicator
   * native libraries (consolidated across split APKs)
-  * notable third-party SDKs found in assets/
+  * notable external SDKs found in assets/
 EOF
   exit 0
 }
@@ -157,7 +157,7 @@ fi
 NATIVE=$(grep -E '^lib/[^/]+/[^/]+\.so$' "$LISTING" | sort -u || true)
 
 # ----------------------------------------------------------------------
-# Notable third-party SDKs (assets-based markers)
+# Notable external SDKs (assets-based markers)
 # ----------------------------------------------------------------------
 sdks=()
 has '^assets/com/appsflyer/'        && sdks+=("AppsFlyer")
@@ -201,7 +201,7 @@ echo "DI:               ${di[*]:-none detected}"
 echo "Serialization:    ${ser[*]:-none detected}"
 echo "BuildConfig:      $BUILDCONFIG"
 echo
-echo "Third-party SDKs: ${sdks[*]:-none detected}"
+echo "External SDKs: ${sdks[*]:-none detected}"
 echo
 echo "Native libraries (consolidated across splits):"
 if [[ -n "$NATIVE" ]]; then

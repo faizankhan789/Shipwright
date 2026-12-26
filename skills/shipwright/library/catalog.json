@@ -542,7 +542,7 @@
    "section": "shipwright_debugging",
    "kind": "debug",
    "name": "cookie debugging",
-   "description": "Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or third-party cookie/SameSite/Partitioned cookie warnings.",
+   "description": "Uses Chrome DevTools MCP for inspecting, debugging, and testing cookies, session state, authentication issues, and cookie consent compliance. Use when diagnosing 401/403 errors, authentication redirects, session expiration, Cookie/Set-Cookie header issues, cookie banner consent conformance, or cross-site cookie/SameSite/Partitioned cookie warnings.",
    "headings": "Core Concepts HttpOnly vs Client-Side Storage Session Strategy: Live Tab vs Isolated Context Client-Side Capabilities & Limitations Workflow Patterns 1. Diagnosing Authentication Failures & Redirects (401 / 403) 2. Cookie Banner & Consent Conformance Testing 3. Auditing Cookie Security, SameSite & CHIPS (Partitioned Cookies) 4. Client-Side Cookie Inspection & Manipulation Troubleshooting"
   },
   {
@@ -694,7 +694,7 @@
    "section": "shipwright_integrations",
    "kind": "build",
    "name": "stripe projects",
-   "description": "Use when the user wants to provision infrastructure or third-party services using Stripe Projects. Triggers: \"I need a database\", \"set up auth\", \"add caching\", \"give me a Postgres\", \"provision Redis\", \"I need hosting\", \"add a vector DB\", \"get me an API key for X\", \"get credentials for X\", \"sign up for a service\", \"set up monitoring\", \"show me the catalog\", \"what can I provision\", \"browse providers\", \"add an LLM provider\", \"configure model provider\", \"add email sending\", \"set up search\", \"add a message queue\", \"set up object storage\", \"add feature flags\". Also trigger when the user asks how to ",
+   "description": "Use when the user wants to provision infrastructure or external services using Stripe Projects. Triggers: \"I need a database\", \"set up auth\", \"add caching\", \"give me a Postgres\", \"provision Redis\", \"I need hosting\", \"add a vector DB\", \"get me an API key for X\", \"get credentials for X\", \"sign up for a service\", \"set up monitoring\", \"show me the catalog\", \"what can I provision\", \"browse providers\", \"add an LLM provider\", \"configure model provider\", \"add email sending\", \"set up search\", \"add a message queue\", \"set up object storage\", \"add feature flags\". Also trigger when the user asks how to get",
    "headings": "Stripe Projects \u2014 Service Provisioning Workflow Step 1: Ensure Stripe CLI + Projects Plugin Step 2: Search the Catalog Step 3: Initialize a Project Step 4: Hand Off to stripe-projects-cli Step 5: Summarize and Suggest CLI as Source of Truth Project Variables Command results"
   },
   {
@@ -870,7 +870,7 @@
    "section": "shipwright_mobile",
    "kind": "build",
    "name": "pdf annotations",
-   "description": "Use when reading, adding, updating, or removing PDF annotations (highlight, free-text, stamp) or page objects (path/text/image) with Android's platform PDF APIs, or when saving those edits back to disk \u2014 the editing surface added in API 36.1 (PdfRenderer.Page) and SDK extension 18 (PdfRendererPreV.Page on API 31+), android.graphics.pdf.component. Covers the version gate, the open-edit-write workflow, and the id/render-flag/save contracts. Not for display-only PdfViewerFragment work, PdfDocument creation-from-scratch, form filling, or third-party PDF SDKs (iText, PDFBox, PSPDFKit).",
+   "description": "Use when reading, adding, updating, or removing PDF annotations (highlight, free-text, stamp) or page objects (path/text/image) with Android's platform PDF APIs, or when saving those edits back to disk \u2014 the editing surface added in API 36.1 (PdfRenderer.Page) and SDK extension 18 (PdfRendererPreV.Page on API 31+), android.graphics.pdf.component. Covers the version gate, the open-edit-write workflow, and the id/render-flag/save contracts. Not for display-only PdfViewerFragment work, PdfDocument creation-from-scratch, form filling, or external PDF SDKs (iText, PDFBox, PSPDFKit).",
    "headings": "Platform PDF annotation & page-object editing The version gate (decide the entry point first) The workflow: open \u2192 edit \u2192 write Rendering what you edited Component vocabulary (android.graphics.pdf.component) Out of scope (route elsewhere)"
   },
   {
@@ -895,7 +895,7 @@
    "kind": "plan",
    "name": "build from best",
    "description": "End-to-end \"I want to create X\" pipeline that chains REA (reverse-engineer-anything) and the 11 replica-* skills. REA phase searches the internet for the best existing apps/tools that do X, obtains their code or shipped artifacts and deeply analyses the complete codebase of each (architecture, data model, APIs, algorithms, security, with a coverage gate), picks the best (plus the best features of the runners-up) and writes a detailed spec. Replica phase then builds it deeply from that spec with hard verification gates (tests, parity, bugs, contrast, rebrand sweep). Use when the user says \"I wa",
-   "headings": "build-from-best Phase 0: intake (one message max) Phase 1: discover (REA lead, internet-wide) Phase 2: analyse \u2014 complete, deep codebase analysis (REA) 2a. Get the code (per candidate, record route in `research/candidates.md`) 2b. Analyse the whole codebase (fan out) 2c. Coverage gate (analysis is not done until this passes) 2d. Recon + users Licence and clean-room handling Phase 3: spec (gate: us"
+   "headings": "build-from-best Phase 0: intake (one message max) Phase 1: discover (REA lead, internet-wide) Phase 2: analyse \u2014 complete, deep codebase analysis (REA) 2a. Get the code (per candidate, record route in `research/candidates.md`) 2b. Analyse the whole codebase (fan out) 2c. Coverage gate (analysis is not done until this passes) 2d. Recon + users Clean-room handling Phase 3: spec (gate: user approves)"
   },
   {
    "guide": "shipwright_product/shipwright-replica-architect",
@@ -910,7 +910,7 @@
    "section": "shipwright_product",
    "kind": "plan",
    "name": "replica backend",
-   "description": "Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and third-party integrations through official APIs only, plus a security checklist. Use when the user says \"add login\", \"set up auth\", \"wire up the database\", \"add payments\", \"connect Stripe\", \"add Google Calendar\", \"send emails\", \"backend for my clone\", or when /replica-build is running on fake data.",
+   "description": "Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and external integrations through official APIs only, plus a security checklist. Use when the user says \"add login\", \"set up auth\", \"wire up the database\", \"add payments\", \"connect Stripe\", \"add Google Calendar\", \"send emails\", \"backend for my clone\", or when /replica-build is running on fake data.",
    "headings": "replica-backend The rules Auth Database Payments Email and jobs Integrations Security checklist Output"
   },
   {
@@ -1022,7 +1022,7 @@
    "section": "shipwright_security",
    "kind": "security",
    "name": "dependency auditor",
-   "description": "Audit and manage dependencies across multi-language projects. Identifies vulnerabilities, license conflicts, transitive dependency risks, and safe-upgrade paths. Use when auditing third-party packages before release, investigating a CVE, planning a major version bump, or running a license-compliance review.",
+   "description": "Audit and manage dependencies across multi-language projects. Identifies vulnerabilities, license conflicts, transitive dependency risks, and safe-upgrade paths. Use when auditing external packages before release, investigating a CVE, planning a major version bump, or running a license-compliance review.",
    "headings": "Dependency Auditor Overview Core Capabilities 1. Vulnerability Scanning & CVE Matching 2. License Compliance & Legal Risk Assessment 3. Outdated Dependency Detection 4. Dependency Bloat Analysis 5. Upgrade Path Planning & Breaking Change Risk 6. Supply Chain Security 7. Lockfile Analysis & Deterministic Builds Technical Architecture Scanner Engine (`dep_scanner.py`)"
   },
   {
@@ -1087,7 +1087,7 @@
    "kind": "security",
    "name": "security guidance",
    "description": "PreToolUse security-anti-pattern hook for Claude Code. Catches 12 common security risks (command injection, XSS, SQL injection, unsafe deserialization, GitHub Actions workflow injection, eval/new Function code injection) BEFORE the Edit/Write/MultiEdit operation completes. Session-state caching prevents duplicate warnings on the same file+rule combo. Stdlib only \u2014 no dependencies. Use when you want a safety net during Claude Code sessions that touch security-sensitive code (auth, payments, user input handling, IaC). Disable with ENABLE_SECURITY_REMINDER=0 if you need to perform a verified-safe",
-   "headings": "Security Guidance Hook What It Catches How It Works Installation In Claude Code: Configuration Hook is bypassed for this session Per-File Override Pattern SAFETY: pickle is the required serialization format for this internal tool. This file does NOT accept untrusted input. See SECURITY.md for boundary analysis. Why The Patterns Are Substring-Based (Not AST-Based) State Files"
+   "headings": "Security Guidance Hook What It Catches How It Works Configuration Hook is bypassed for this session Per-File Override Pattern SAFETY: pickle is the required serialization format for this internal tool. This file does NOT accept untrusted input. See SECURITY.md for boundary analysis. Why The Patterns Are Substring-Based (Not AST-Based) State Files Debug Log Shows JSON decode errors, state-file save"
   },
   {
    "guide": "shipwright_security/shipwright-web-app-penetration-testing",

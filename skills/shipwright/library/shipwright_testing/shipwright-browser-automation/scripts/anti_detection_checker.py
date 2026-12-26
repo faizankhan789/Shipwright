@@ -349,7 +349,7 @@ class AntiDetectionChecker:
             self.findings.append(Finding(
                 category="Stealth Library",
                 severity="info",
-                description="Third-party stealth library detected. These provide additional fingerprint evasion but add dependencies.",
+                description="External stealth library detected. These provide additional fingerprint evasion but add dependencies.",
                 line=self._find_line(r"playwright_stealth|stealth_async|undetected"),
                 recommendation="Stealth libraries are helpful but not a silver bullet. Still implement manual checks for user agent, viewport, and timing.",
                 weight=SEVERITY_WEIGHTS["info"],

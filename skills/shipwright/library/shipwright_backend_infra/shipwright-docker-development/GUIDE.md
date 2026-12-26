@@ -1,14 +1,13 @@
 ---
 name: "docker-development"
 description: "Docker and container development agent skill and plugin for Dockerfile optimization, docker-compose orchestration, multi-stage builds, and container security hardening. Use when: user wants to optimize a Dockerfile, create or improve docker-compose configurations, implement multi-stage builds, audit container security, reduce image size, or follow container best practices. Covers build performance, layer caching, secret management, and production-ready container patterns."
-license: MIT
 metadata:
   version: 1.0.0
   category: engineering
   updated: 2026-03-16
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Docker Development
@@ -337,28 +336,6 @@ Flag these without being asked:
 - **Image over 1GB** → Multi-stage build required. No reason for a production image this large.
 - **No healthcheck** → Add one. Orchestrators (Compose, K8s) need it for proper lifecycle management.
 - **apt-get without cleanup in same layer** → `rm -rf /var/lib/apt/lists/*` in the same RUN.
-
----
-
-## Installation
-
-### One-liner (any tool)
-```bash
-git clone https://github.com/alirezarezvani/claude-skills.git
-cp -r claude-skills/engineering/docker-development ~/.claude/skills/
-```
-
-### Multi-tool install
-```bash
-./scripts/convert.sh --skill docker-development --tool codex|gemini|cursor|windsurf|openclaw
-```
-
-### OpenClaw
-```bash
-clawhub install cs-docker-development
-```
-
----
 
 ## Related Skills
 

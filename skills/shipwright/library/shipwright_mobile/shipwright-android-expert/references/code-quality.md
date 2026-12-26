@@ -297,7 +297,7 @@ try {
     riskyOperation()
 } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
     // Sometimes catching Exception is the right choice
-    // (e.g., unknown third-party library exceptions)
+    // (e.g., unknown external library exceptions)
     crashReporter.recordException(e)
 }
 ```

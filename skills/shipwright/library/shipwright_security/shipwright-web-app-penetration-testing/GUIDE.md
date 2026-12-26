@@ -1,12 +1,11 @@
 ---
 name: web-app-penetration-testing
 description: Pentest a web app or website end to end — black-box testing of a live URL, staging environment, or local dev server that finds and exploits real vulnerabilities (auth bypass, broken access control, IDOR, injection, XSS, SSRF, business logic) and proves each one with a working proof-of-concept instead of a signature match. Runs with Strix, either the self-hosted open-source CLI or the managed app.strix.ai cloud. Use when the user asks to pentest, hack, security-test, or audit their web app, website, web application, or staging site.
-license: Apache-2.0
 metadata:
   homepage: https://docs.strix.ai
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Pentest a web application
@@ -19,9 +18,9 @@ Install, LLM setup, all CLI flags, and the managed-cloud alternative are covered
 
 Before running anything, establish:
 
-- **The target is the user's** (or they are explicitly authorized to test it). Never pentest a third-party site on a hunch.
+- **The target is the user's** (or they are explicitly authorized to test it). Never pentest an external site on a hunch.
 - **Which environment.** Prefer staging over production; agents send real exploit payloads and will create/modify data.
-- **Out-of-scope paths** — payment flows, mass-email endpoints, admin destructive actions, third-party SSO providers.
+- **Out-of-scope paths** — payment flows, mass-email endpoints, admin destructive actions, external SSO providers.
 - **Credentials.** Most real vulnerabilities live behind login. Without a test account, the agents only ever see the marketing surface.
 
 Ask for anything missing rather than guessing.

@@ -25,12 +25,12 @@ Always advise the user to store secret and restricted API keys in their platform
 - **AWS**: Use AWS Secrets Manager or Parameter Store (as `SecureString` values). Do **not** store keys in environment variables or userdata; AWS makes a proper secrets vault easy to use. Give read permissions only to the application that needs it.
 - **Google Cloud**: Use Secret Manager and give read permissions only to the application that needs it.
 - **Azure**: Use Azure Key Vault and give read permissions only to the application that needs it.
-- **Vercel**: Vercel doesn’t offer a built-in secrets vault, but several third-party add-ons can provide one that synchronizes secrets with environment variables on Vercel. Use a [sensitive environment variable](https://vercel.com/docs/environment-variables/sensitive-environment-variables) so the secret value is write-only and never exposed in logs or the Vercel UI.
+- **Vercel**: Vercel doesn’t offer a built-in secrets vault, but several external add-ons can provide one that synchronizes secrets with environment variables on Vercel. Use a [sensitive environment variable](https://vercel.com/docs/environment-variables/sensitive-environment-variables) so the secret value is write-only and never exposed in logs or the Vercel UI.
 - **Other platforms**: Use the platform’s equivalent secrets vault. Fall back to environment variables only if the platform offers no vault at all.
 
 Aside from key storage, when reviewing code that uses API keys or other secrets, always advise the user on best practices for safely handling secrets (including keys):
 
-- Never share secret keys with third parties. If the user needs to share a key with a third party (for example, a third party that handles billing), it is best to generate a restricted API key (RAK) with minimal permissions.
+- Never share secret keys with anyone else. If the user needs to share a key with an outside service (for example, one that handles billing), it is best to generate a restricted API key (RAK) with minimal permissions.
 - Rotate Stripe API keys when personnel with access to those keys depart.
 - Read [best practices for managing secret API keys](https://docs.stripe.com/keys-best-practices.md).
 - Code must never log keys or include them in error messages or analytics. Remove keys from logs if you find them.
@@ -104,7 +104,7 @@ This applies to all Stripe OAuth surfaces: Connect, Link, and Stripe Apps.
 
 ## Two-factor authentication
 
-Recommend [passkeys or authenticator apps](https://docs.stripe.com/security.md) rather than SMS-based 2FA for Stripe Dashboard access. SMS 2FA is vulnerable to SIM-swapping attacks in which the user’s phone provider transfers their number to an unauthorized third party.
+Recommend [passkeys or authenticator apps](https://docs.stripe.com/security.md) rather than SMS-based 2FA for Stripe Dashboard access. SMS 2FA is vulnerable to SIM-swapping attacks in which the user’s phone provider transfers their number to someone unauthorized.
 
 Users can audit which Dashboard team members are using weak 2FA and can require stronger authentication methods for their accounts.
 

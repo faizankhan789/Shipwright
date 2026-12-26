@@ -120,7 +120,7 @@ fits. Log your pick with `shipwright.py route --use <section/guide> --id <item>`
 - `shipwright_integrations/shipwright-stripe-apps`: Build, modify, or review Stripe Apps and extensions using the relevant documentation and reference guides.
 - `shipwright_integrations/shipwright-stripe-best-practices`: Use for payments, subscriptions, proration, failed-payment handling with Stripe.
 - `shipwright_integrations/shipwright-stripe-docs`: Use when the user or agent needs to read, search, or look up Stripe documentation or API reference.
-- `shipwright_integrations/shipwright-stripe-projects`: Use when the user wants to provision infrastructure or third-party services using Stripe Projects.
+- `shipwright_integrations/shipwright-stripe-projects`: Use when the user wants to provision infrastructure or external services using Stripe Projects.
 - `shipwright_integrations/shipwright-upgrade-stripe`: Guide for upgrading Stripe API versions, webhook endpoints, server-side SDKs, Stripe.js, and mobile SDKs
 
 ## shipwright_mobile
@@ -153,7 +153,7 @@ fits. Log your pick with `shipwright.py route --use <section/guide> --id <item>`
 
 - `shipwright_product/shipwright-build-from-best`: End-to-end "I want to create X" pipeline that chains REA (reverse-engineer-anything) and the 11 replica-* skills.
 - `shipwright_product/shipwright-replica-architect`: Plans the stack, database schema and API for an app clone, from the recon map replica-recon wrote.
-- `shipwright_product/shipwright-replica-backend`: Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and third-party integrations through official...
+- `shipwright_product/shipwright-replica-backend`: Builds the backend of an app clone: auth, database migrations and access rules, payments with Stripe, email, background jobs and external integrations through official AP...
 - `shipwright_product/shipwright-replica-brand`: Names and rebrands an app clone so it is the user's own: name candidates with the trademark, domain, store and handle checks to run, a new palette checked for contrast, a...
 - `shipwright_product/shipwright-replica-build`: Rebuilds an app screen by screen from the recon map: app shell first, then the core flow as a vertical slice, then every screen with all its states, ticking off the featu...
 - `shipwright_product/shipwright-replica-deploy`: Ships an app clone live on the user's own domain: a preflight gate (tests green, parity must-haves done, rebrand sweep clean, listing linted, legal pages up), production ...

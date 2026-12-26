@@ -19,8 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Third-party material: the docx, pdf, pptx and xlsx guides in
-skills/shipwright/library/shipwright_documents/ are not covered by this
-license. Each stays under the Apache License 2.0 in the LICENSE.txt file in its
-own folder.

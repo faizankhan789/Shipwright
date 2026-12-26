@@ -7,7 +7,6 @@ estimates breaking change risks, and generates prioritized upgrade plans with
 migration checklists and rollback procedures.
 
 Author: Claude Skills Engineering Team
-License: MIT
 """
 
 import json

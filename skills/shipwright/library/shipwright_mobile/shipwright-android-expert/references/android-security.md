@@ -855,7 +855,7 @@ when {
 
 ### Screen recording detection (API 35+)
 
-Android 15 lets an app detect when its own UI is being captured by another app or service (MediaProjection, cast, third-party recorders). Use this to pause sensitive surfaces (bank balances, OTP screens, medical data) rather than replacing `FLAG_SECURE`.
+Android 15 lets an app detect when its own UI is being captured by another app or service (MediaProjection, cast, external recorders). Use this to pause sensitive surfaces (bank balances, OTP screens, medical data) rather than replacing `FLAG_SECURE`.
 
 Manifest:
 

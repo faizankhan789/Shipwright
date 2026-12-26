@@ -211,13 +211,13 @@ fi
 
 # --- Hardcoded URLs ---
 # A loose grep for http(s)://... drowns in compression-dictionary garbage and
-# in third-party SDK URLs (Google, Firebase, AppsFlyer, Datadog, ...). The
+# in external SDK URLs (Google, Firebase, AppsFlyer, Datadog, ...). The
 # strict regex requires a syntactically valid hostname and rejects strings
 # containing whitespace, angle brackets, or non-printable bytes. Hosts are
-# then bucketed into "first-party candidates" vs "third-party (denylist)".
+# then bucketed into "first-party candidates" vs "external (denylist)".
 if [[ "$SEARCH_ALL" == true || "$SEARCH_URLS" == true ]]; then
   HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-  DENYLIST="$HERE/../references/third_party_hosts.txt"
+  DENYLIST="$HERE/../references/external_hosts.txt"
   # Accept three host shapes, all rejecting whitespace / angle brackets /
   # non-printables in the path:
   #   * IPv4 literal (dev/staging endpoints, high signal)            192.168.0.1
@@ -282,10 +282,10 @@ if [[ "$SEARCH_ALL" == true || "$SEARCH_URLS" == true ]]; then
       printf '  %5d  %s\n' "$n" "$h"
     done <<< "$FIRST_HOSTS" | sort -rn -k1
   else
-    echo "  (none — every URL matched the third-party denylist)"
+    echo "  (none — every URL matched the external denylist)"
   fi
 
-  section "Third-Party Hosts (denylist matches, collapsed)"
+  section "External Hosts (denylist matches, collapsed)"
   if [[ -n "$THIRD_HOSTS" ]]; then
     echo "$THIRD_HOSTS" | sed 's/^/  /'
   else

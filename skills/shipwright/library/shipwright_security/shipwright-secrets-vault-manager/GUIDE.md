@@ -3,7 +3,7 @@ name: "secrets-vault-manager"
 description: "Use when the user asks to set up secret management infrastructure, integrate HashiCorp Vault, configure cloud secret stores (AWS Secrets Manager, Azure Key Vault, GCP Secret Manager), implement secret rotation, or audit secret access patterns."
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Secrets Vault Manager
@@ -288,7 +288,7 @@ Use `audit_log_analyzer.py` to parse Vault or cloud audit logs for these signals
 
 **Time target: Contain within 15 minutes of detection.**
 
-1. **Identify scope** — Which secret(s) leaked, where (repo, log, error message, third party)
+1. **Identify scope** — Which secret(s) leaked, where (repo, log, error message, external)
 2. **Revoke immediately** — Rotate the compromised credential at the source (provider API, Vault, cloud SM)
 3. **Invalidate tokens** — Revoke all Vault tokens that accessed the leaked secret
 4. **Audit blast radius** — Query audit logs for usage of the compromised secret in the exposure window

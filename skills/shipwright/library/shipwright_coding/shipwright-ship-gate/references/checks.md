@@ -380,7 +380,7 @@ incrementally if migrating an existing project.
 | AI-05 | AI response output sanitized before rendering | auto | high | ai |
 | AI-06 | MCP server inputs validated | auto | high | ai |
 | AI-07 | Agent permissions scoped (no unrestricted access) | manual | high | ai |
-| AI-08 | No sensitive data sent to third-party LLMs without consent | manual | high | ai |
+| AI-08 | No sensitive data sent to external LLMs without consent | manual | high | ai |
 
 ### AI-01: System prompt leakage
 

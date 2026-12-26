@@ -1750,7 +1750,7 @@ fun AppTheme(
 
 #### When to harmonize, when not to
 
-- **Harmonize**: brand accents (`success`, `warning`, `info`), partner-tinted illustrations, a custom `notification` color, third-party SDK accent overrides.
+- **Harmonize**: brand accents (`success`, `warning`, `info`), partner-tinted illustrations, a custom `notification` color, external SDK accent overrides.
 - **Do not harmonize**: `error` (already part of `colorScheme`, must stay unmistakably red), pure neutrals (white, black, grays), brand colors with **legal/identity constraints** where the exact hex matters (logos, regulated marks).
 - For static-only apps (no dynamic color anywhere), there's nothing to harmonize against - skip it entirely and keep the original brand values.
 

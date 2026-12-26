@@ -53,7 +53,7 @@ These come from `hf spaces logs <id> --tail 500`.
 
 ### `RuntimeError: CUDA has been initialized before importing the spaces package`
 
-**Cause**: Something triggered CUDA init in the main process before `import spaces`. Usually wrong import order; sometimes a third-party lib eagerly initializing CUDA at import time (e.g. `numba.cuda`).
+**Cause**: Something triggered CUDA init in the main process before `import spaces`. Usually wrong import order; sometimes an external lib eagerly initializing CUDA at import time (e.g. `numba.cuda`).
 **Fix**: Reorder so `import spaces` is first. For numba-using stacks (NeMo, RAPIDS bits):
 ```python
 import os

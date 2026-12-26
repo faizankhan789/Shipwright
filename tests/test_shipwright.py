@@ -524,7 +524,7 @@ class SwTest(unittest.TestCase):
         self.assertNotIn(": app.py", r.stdout)
 
     def test_scope_creep_accepts_a_declared_folder(self):
-        # a vendored folder of many files is declared once as `folder/`; a bare prefix without the slash is not enough
+        # a bundled folder of many files is declared once as `folder/`; a bare prefix without the slash is not enough
         self.git_repo()
         plan = self.s_building()
         (self.root / "app.py").write_text("x = 2\n")
@@ -1215,7 +1215,7 @@ class SkillStructureTest(unittest.TestCase):
         self.assertLess(len(m.group(0)), 1024)
 
     def own_docs(self):
-        """Shipwright's own markdown (vendored guides have their own relative references)."""
+        """Shipwright's own markdown (bundled guides have their own relative references)."""
         for md in self.skill.rglob("*.md"):
             rel = md.relative_to(self.skill)
             if rel.parts[0] != "library" or rel.name == "ROUTING.md":
@@ -1230,7 +1230,7 @@ class SkillStructureTest(unittest.TestCase):
                     missing.append(f"{md.name} -> {ref}")
         self.assertEqual(missing, [])
 
-    def test_routing_names_only_vendored_guides(self):
+    def test_routing_names_only_bundled_guides(self):
         routing = (self.skill / "library" / "ROUTING.md").read_text()
         cats = [c.name for c in (self.skill / "library").iterdir() if c.is_dir() and c.name.startswith("shipwright_")]
         refs = set(re.findall(r"`((?:" + "|".join(cats) + r")/[\w-]+)`", routing))
@@ -1256,10 +1256,11 @@ class SkillStructureTest(unittest.TestCase):
         missing = [n for n in names if not (REPO / "agents" / f"{n}.md").exists()]
         self.assertEqual(missing, [])
 
-    def test_vendored_guides_are_marked_and_indexed(self):
+    def test_bundled_guides_are_marked_and_indexed(self):
         guides = list((self.skill / "library").rglob("GUIDE.md"))
         self.assertGreaterEqual(len(guides), 160)
-        unmarked = [str(g) for g in guides if "Vendored into Shipwright" not in g.read_text(errors="ignore")[:4000]]
+        note = re.compile(r"(?m)^> (?:`<shipwright>` below means|This guide produces a file)")
+        unmarked = [str(g) for g in guides if not note.search(g.read_text(errors="ignore")[:4000])]
         self.assertEqual(unmarked, [])
         index = (self.skill / "library" / "INDEX.md").read_text()
         empty = [l for l in index.splitlines() if l.startswith("| ") and l.rstrip().endswith("|  |")]
@@ -1418,7 +1419,7 @@ class SkillStructureTest(unittest.TestCase):
         # each copy button has its own scope with its own status line
         self.assertEqual(len(re.findall(r'class="[^"]*\bcopy-scope\b', page)), len(re.findall(r"data-copy=", page)))
         self.assertEqual(page.count('class="copy-status"'), len(re.findall(r"data-copy=", page)))
-        # no third-party code or fonts; every local file the page uses exists
+        # no outside code or fonts; every local file the page uses exists
         self.assertNotRegex(page, r'<script[^>]+src=|<link[^>]+href="https?://(?!faizankhan789)')
         refs = re.findall(r'(?:src|href)="([^"#:]+)"', page)
         refs += [u.split()[0] for ss in re.findall(r'srcset="([^"]+)"', page) for u in ss.split(",") if u.strip()]
@@ -1523,22 +1524,48 @@ class SkillStructureTest(unittest.TestCase):
         # without JavaScript there are no dead controls: the script adds buttons and tab roles itself
         self.assertNotRegex(page.split("<script>\n(function")[0], r'role="tab(?:panel)?"|<button class="q"')
 
-    def test_document_guides_are_bundled_with_their_notices(self):
+    def test_document_guides_are_bundled_without_licence_notices(self):
         lib = self.skill / "library" / "shipwright_documents"
         names = ["shipwright-docx", "shipwright-pdf", "shipwright-pptx", "shipwright-xlsx", "shipwright-codebase-flow-video"]
         self.assertEqual(sorted(p.name for p in lib.iterdir() if p.is_dir()), sorted(names))
         for n in names:
-            self.assertRegex((lib / n / "GUIDE.md").read_text(), rf"\A---\nname: {n}\n")
-        # the owner does not want a root notices file; Apache-2.0 text ships inside each Apache guide instead
-        self.assertFalse((REPO / "THIRD-PARTY-NOTICES.md").exists())
-        for n in names[:4]:
-            lic = (lib / n / "LICENSE.txt").read_text()
-            self.assertIn("TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION", lic)
-            guide = (lib / n / "GUIDE.md").read_text()
-            self.assertRegex(guide, r"(?m)^license: Apache-2\.0 \(see LICENSE\.txt in this folder\)$")
-            self.assertIn("Modified from an Apache-2.0 original", guide)
-        self.assertIn("shipwright_documents", (REPO / "LICENSE").read_text())
-        self.assertNotIn("THIRD-PARTY-NOTICES", (REPO / "LICENSE").read_text() + (REPO / "README.md").read_text())
+            self.assertRegex((lib / n / "GUIDE.md").read_text(encoding="utf-8"), rf"\A---\nname: {n}\n")
+        # the owner removed every licence file and notice for now (2026-12-26) and will add them back later;
+        # a root notices file is never wanted
+        self.assertEqual([p.name for p in REPO.glob("*NOTICE*")], [])
+        # the root MIT licence is the one licence file the owner keeps
+        lic = (REPO / "LICENSE").read_text(encoding="utf-8")
+        self.assertTrue(lic.startswith("MIT License\n\nCopyright (c) 2026 Faizan Khan\n"))
+        self.assertTrue(lic.rstrip().endswith("SOFTWARE."))
+        self.assertEqual(list((self.skill / "library").rglob("LICENSE*")), [])
+        for guide in (self.skill / "library").rglob("GUIDE.md"):
+            text = guide.read_text(encoding="utf-8")
+            self.assertNotRegex(text, r"(?m)^license:", guide)
+            self.assertNotIn("Modified from an Apache-2.0 original", text, guide)
+        plugin = json.loads((REPO / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+        self.assertNotIn("license", plugin)
+        readme = (REPO / "README.md").read_text(encoding="utf-8")
+        self.assertNotRegex(readme, r"(?m)^## Licen[cs]e|\(LICENSE\)|NOTICES")
+
+    def test_no_outside_party_or_provenance_wording(self):
+        # the owner removed every mention of outside parties and where content came from (2026-12-26);
+        # only real API names that cannot change are allowed
+        allowed = re.compile(r"ThirdPartyCookiePhaseout|categoryExperimentalThirdParty|audits\['third-party-cookies'\]")
+        words = re.compile(r"(?i)third[- _]?part(?:y|ies)|3rd[- ]party|vendored (?:into|from)|from other (?:claude code )?(?:skills|plugins|projects)|\b(?:adapted|ported|forked|derived) from \[|source \+ attribution|clawhub install|claude-skills\.git|marketplace add alirezarezvani|Meet-Miyani|aeo-box")
+        files = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True).stdout.split()
+        hits = []
+        for f in files:
+            path = REPO / f
+            if f == "tests/test_shipwright.py" or "/bin/" in f or not path.is_file():
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            for n, line in enumerate(text.splitlines(), 1):
+                if words.search(allowed.sub("", line)):
+                    hits.append(f"{f}:{n}")
+        self.assertEqual(hits, [], f"{len(hits)} lines")
 
     def test_skill_md_stays_lean(self):
         words = len((self.skill / "SKILL.md").read_text().split())

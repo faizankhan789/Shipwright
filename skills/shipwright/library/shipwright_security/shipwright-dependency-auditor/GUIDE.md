@@ -1,9 +1,9 @@
 ---
 name: "dependency-auditor"
-description: "Audit and manage dependencies across multi-language projects. Identifies vulnerabilities, license conflicts, transitive dependency risks, and safe-upgrade paths. Use when auditing third-party packages before release, investigating a CVE, planning a major version bump, or running a license-compliance review."
+description: "Audit and manage dependencies across multi-language projects. Identifies vulnerabilities, license conflicts, transitive dependency risks, and safe-upgrade paths. Use when auditing external packages before release, investigating a CVE, planning a major version bump, or running a license-compliance review."
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Dependency Auditor
@@ -172,7 +172,7 @@ In modern software development, dependencies form complex webs that can introduc
 ### Security Teams
 - **Vulnerability Management**: Continuous scanning for security issues
 - **Incident Response**: Rapid assessment of vulnerable dependencies
-- **Supply Chain Monitoring**: Tracking third-party security posture
+- **Supply Chain Monitoring**: Tracking external security posture
 - **Compliance Reporting**: Automated security compliance documentation
 
 ### Legal & Compliance Teams

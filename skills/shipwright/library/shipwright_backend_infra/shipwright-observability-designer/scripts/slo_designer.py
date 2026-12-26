@@ -381,7 +381,7 @@ class SLODesigner:
                 'Planned maintenance windows (with 72h advance notice)',
                 'Customer-side network or infrastructure issues',
                 'Force majeure events',
-                'Third-party service dependencies beyond our control'
+                'External service dependencies beyond our control'
             ]
         }
         

@@ -15,6 +15,5 @@
   "dependencies": {
     "@vscode/tree-sitter-wasm": "0.3.1",
     "playwright": "1.63.0"
-  },
-  "license": "MIT"
+  }
 }

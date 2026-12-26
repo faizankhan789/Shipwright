@@ -29,7 +29,7 @@ as checklists.
 
 1. **Map the trust boundaries** the diff touches: HTTP handlers, CLI args, file and network
    input, queues, webhooks, templates, SQL and shell, auth and session code, secrets, and
-   third-party calls.
+   external calls.
 2. **Follow each untrusted value** from where it enters to where it's used (sink), and check the
    defense on that path:
    - injection: SQL, shell, template, path traversal, SSRF, deserialization

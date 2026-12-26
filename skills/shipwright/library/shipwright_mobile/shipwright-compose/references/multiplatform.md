@@ -37,4 +37,4 @@ This reference covers the migration facts and cross-platform gotchas, not the ba
 
 ## Navigation
 
-`androidx.navigation:navigation-compose` is fully multiplatform as of 2.8.0+ (`@Serializable` type-safe routes work in commonMain). Deep links integrate with `Intent` / manifest on Android but must be wired manually elsewhere (iOS URL scheme, Web URL). Navigation 3's `navigation3-common` is multiplatform but `navigation3-ui` isn't fully KMP yet — wait for stable before relying on it. (Voyager and Decompose are third-party KMP alternatives.)
+`androidx.navigation:navigation-compose` is fully multiplatform as of 2.8.0+ (`@Serializable` type-safe routes work in commonMain). Deep links integrate with `Intent` / manifest on Android but must be wired manually elsewhere (iOS URL scheme, Web URL). Navigation 3's `navigation3-common` is multiplatform but `navigation3-ui` isn't fully KMP yet — wait for stable before relying on it. (Voyager and Decompose are external KMP alternatives.)

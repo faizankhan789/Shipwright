@@ -1,7 +1,7 @@
-# Third-party host denylist used by find-api-calls.sh --urls.
+# External host denylist used by find-api-calls.sh --urls.
 #
 # Patterns are extended-regex hostname suffixes / fragments. A host is
-# considered "third-party noise" if any pattern below matches anywhere
+# considered "external noise" if any pattern below matches anywhere
 # in the hostname. Lines starting with '#' and blank lines are ignored.
 #
 # This list is intentionally conservative: when a pattern would hide a
@@ -96,7 +96,7 @@ ns\.adobe\.com
 \.mapbox\.com$
 \.openstreetmap\.org$
 
-# Storage / CDN (often third-party even when the bucket name is app-specific)
+# Storage / CDN (often external even when the bucket name is app-specific)
 \.s3\.amazonaws\.com$
 \.cloudfront\.net$
 \.akamaihd\.net$

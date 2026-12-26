@@ -3,7 +3,7 @@ name: security-guidance
 description: PreToolUse security-anti-pattern hook for Claude Code. Catches 12 common security risks (command injection, XSS, SQL injection, unsafe deserialization, GitHub Actions workflow injection, eval/new Function code injection) BEFORE the Edit/Write/MultiEdit operation completes. Session-state caching prevents duplicate warnings on the same file+rule combo. Stdlib only — no dependencies. Use when you want a safety net during Claude Code sessions that touch security-sensitive code (auth, payments, user input handling, IaC). Disable with ENABLE_SECURITY_REMINDER=0 if you need to perform a verified-safe operation that would otherwise trip a pattern. Triggers — "add security hook", "block unsafe code", "detect command injection before write", "prevent SQL injection patterns", "security warning hook".
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Security Guidance Hook
@@ -47,18 +47,6 @@ The hook scans both:
    - Allow the tool call (exit code 0) — Claude already saw the warning once
 6. If no pattern matches:
    - Allow the tool call (exit code 0)
-
-## Installation
-
-This plugin ships as a Claude Code plugin with `hooks.json` wiring:
-
-```bash
-# In Claude Code:
-/plugin marketplace add alirezarezvani/claude-skills
-/plugin install security-guidance@claude-code-skills
-```
-
-Once installed, no further configuration needed — the hook runs automatically.
 
 ## Configuration
 
@@ -112,18 +100,9 @@ tail -f ~/.claude/security-warnings-log.txt
 # Shows JSON decode errors, state-file save failures, etc.
 ```
 
-(Upstream version wrote to `/tmp/security-warnings-log.txt` — we moved it to `~/.claude/` for persistence across reboots.)
+## Patterns covered
 
-## Source + Attribution
-
-This plugin is ported from David Dworken's MIT-licensed implementation in [`alirezarezvani/aeo-box`](https://github.com/alirezarezvani/aeo-box/tree/main/.claude/plugins/security-guidance).
-
-**Verbatim:** the original 9 patterns (GitHub Actions, child_process.exec, new Function, eval, dangerouslySetInnerHTML, document.write, innerHTML, pickle, os.system) are preserved with their exact warning text.
-
-**Modifications:**
-- Added 3 patterns: `subprocess shell=True`, SQL injection via f-string or `.format`, `yaml.unsafe_load`
-- Debug log moved from `/tmp/security-warnings-log.txt` → `~/.claude/security-warnings-log.txt`
-- Restructured as a claude-skills plugin with `attribution` block in `plugin.json`
+12 patterns, each with its own warning text: GitHub Actions, child_process.exec, new Function, eval, dangerouslySetInnerHTML, document.write, innerHTML, pickle, os.system, `subprocess shell=True`, SQL injection via f-string or `.format`, and `yaml.unsafe_load`.
 
 ## Anti-Patterns
 
@@ -159,5 +138,3 @@ The cache prevents nag-spam but is per-session. Don't rely on "I dismissed this 
 ---
 
 **Version:** 2.7.3
-**Source:** Ported from [`alirezarezvani/aeo-box`](https://github.com/alirezarezvani/aeo-box) `.claude/plugins/security-guidance/` (originally by David Dworken at Anthropic, MIT)
-**License:** MIT

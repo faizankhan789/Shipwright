@@ -8,7 +8,6 @@ templates to ensure safe and reliable migration reversals.
 
 Author: Migration Architect Skill
 Version: 1.0.0
-License: MIT
 """
 
 import json

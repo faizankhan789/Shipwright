@@ -153,7 +153,7 @@ Reports will be in `build/compose-metrics/` and `build/compose-reports/` for eac
 
 Create `compose_compiler_config.conf` in your **root project directory** to mark external types as stable.
 
-Use this when third-party or generated types are immutable in fact but lack `@Stable`/`@Immutable`. Without an entry here, Compose marks them unstable and recomposes unnecessarily.
+Use this when external or generated types are immutable in fact but lack `@Stable`/`@Immutable`. Without an entry here, Compose marks them unstable and recomposes unnecessarily.
 
 **Common patterns to include:**
 
@@ -165,7 +165,7 @@ kotlin.collections.*
 // Kotlinx immutable collections
 org.jetbrains.kotlinx.collections.immutable.*
 
-// Third-party library models
+// External library models
 com.external.library.models.*
 
 // Generated data classes (e.g., from protobuf, Room)
@@ -176,7 +176,7 @@ com.example.data.generated.*
 - External library data classes that are immutable but not annotated
 - Generated code (Room entities, proto messages) that you control immutability for
 - Sealed hierarchies from dependencies
-- Value classes from third-party SDKs
+- Value classes from external SDKs
 
 **When NOT to add types:**
 - Your own code (annotate directly with `@Stable`/`@Immutable`)

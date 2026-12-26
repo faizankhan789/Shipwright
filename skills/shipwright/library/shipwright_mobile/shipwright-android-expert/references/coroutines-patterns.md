@@ -928,13 +928,13 @@ class CameraRepository(
 
 ### Timeouts for hardware and uncontrolled APIs
 
-Use `withTimeout` or `withTimeoutOrNull` for operations that can hang indefinitely when interacting with hardware or third-party SDKs without built-in timeout mechanisms.
+Use `withTimeout` or `withTimeoutOrNull` for operations that can hang indefinitely when interacting with hardware or external SDKs without built-in timeout mechanisms.
 
-Configure HTTP timeouts at the client level (OkHttp, Ktor). Use `withTimeout`/`withTimeoutOrNull` only for APIs that expose no timeout control of their own (hardware SDKs, third-party callbacks).
+Configure HTTP timeouts at the client level (OkHttp, Ktor). Use `withTimeout`/`withTimeoutOrNull` only for APIs that expose no timeout control of their own (hardware SDKs, external callbacks).
 
 ```kotlin
 class BiometricAuthRepository(
-    private val biometricSdk: ThirdPartyBiometricSdk,
+    private val biometricSdk: ExternalBiometricSdk,
     private val ioDispatcher: CoroutineDispatcher
 ) {
     suspend fun authenticate(): BiometricResult? =
@@ -946,7 +946,7 @@ class BiometricAuthRepository(
 }
 
 class HardwarePrinterRepository(
-    private val printerSdk: ThirdPartyPrinterSdk,
+    private val printerSdk: ExternalPrinterSdk,
     private val ioDispatcher: CoroutineDispatcher
 ) {
     suspend fun print(document: PrintDocument): PrintResult =
@@ -970,7 +970,7 @@ Optional depth below: open only when bridging callback APIs to `Flow` / `suspend
 
 ## Bridging Imperative Callbacks to Coroutines
 
-Android and third-party SDKs expose many callback-based APIs. Use the right bridge depending on whether the callback produces **a stream of values** or **a single result**.
+Android and external SDKs expose many callback-based APIs. Use the right bridge depending on whether the callback produces **a stream of values** or **a single result**.
 
 
 | Scenario                                               | Use                           |

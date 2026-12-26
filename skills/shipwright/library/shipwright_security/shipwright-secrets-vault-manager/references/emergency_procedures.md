@@ -17,7 +17,7 @@
 
 1. **Identify the leaked secret**
    - What credential was exposed? (type, scope, permissions)
-   - Where was it exposed? (repo, log, error page, third-party service)
+   - Where was it exposed? (repo, log, error page, external service)
    - When was it first exposed? (commit timestamp, log timestamp)
    - Is the exposure still active? (repo public? log accessible?)
 
@@ -33,7 +33,7 @@
    - Public repo: Remove file, force-push to remove from history, request GitHub cache purge
    - Build logs: Delete log artifacts, rotate CI/CD secrets
    - Error page: Deploy fix to suppress secret in error output
-   - Third-party: Contact vendor for log purge if applicable
+   - External: Contact vendor for log purge if applicable
 
 4. **Deploy new credentials**
    - Update secret store with rotated credential
@@ -208,7 +208,7 @@ When a broad compromise requires rotating many credentials simultaneously.
 
 1. **Infrastructure credentials** — Database root passwords, cloud IAM admin keys
 2. **Service credentials** — Application database users, API keys
-3. **Integration credentials** — Third-party API keys, webhook secrets
+3. **Integration credentials** — External API keys, webhook secrets
 4. **Human credentials** — Force password reset, revoke SSO sessions
 
 ### Rollback Plan

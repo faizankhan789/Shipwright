@@ -3,7 +3,7 @@ name: kotlin-flows
 description: Use when working with Flow, StateFlow, SharedFlow, or Channel in Kotlin — including cold vs hot stream decisions, operator chains, lifecycle-safe collection, UI state management, callback bridging, or Channel migration in Android or KMP projects.
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Kotlin Flows
@@ -71,7 +71,7 @@ fun LocationManager.locationUpdates(provider: String): Flow<Location> = callback
 }
 ```
 
-For a third-party SDK with no deregistration API, set a flag inside `awaitClose` to signal shutdown and document the limitation.
+For a external SDK with no deregistration API, set a flag inside `awaitClose` to signal shutdown and document the limitation.
 
 ## retry / retryWhen — always guard the attempt count
 

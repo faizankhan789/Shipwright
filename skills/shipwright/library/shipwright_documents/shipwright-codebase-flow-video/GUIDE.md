@@ -3,7 +3,7 @@ name: shipwright-codebase-flow-video
 description: Use when the user wants an animated explainer video of how a codebase, app, AI agent system or data pipeline works end to end, a product/launch walkthrough video for clients, executives, investors or LinkedIn, or a complete map of every step and branch in a repo (FLOW.md). Triggers on "make a video of how this works", "explain this repo in a video", "LinkedIn video of my project".
 ---
 
-> **Vendored into Shipwright.** This guide produces a file, so no Shipwright plan or gates are needed: follow it directly. Paths below are relative to this folder.
+> This guide produces a file, so no Shipwright plan or gates are needed: follow it directly. Paths below are relative to this folder.
 
 
 # Shipwright Codebase Flow Video

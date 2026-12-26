@@ -57,7 +57,7 @@ RE_LCLASS = re.compile(r'L([A-Za-z][\w/$]+);')
 # jadx sometimes emits this comment for renamed classes
 RE_RENAMED = re.compile(r'/\*\s*renamed from:\s*([\w.$]+)\s*\*/')
 
-# Skip third-party / framework trees — their names are already real.
+# Skip external / framework trees — their names are already real.
 SKIP_PREFIXES = (
     "kotlin.", "kotlinx.", "androidx.", "android.", "java.", "javax.",
     "com.google.", "com.facebook.", "com.appsflyer.", "com.datadog.",

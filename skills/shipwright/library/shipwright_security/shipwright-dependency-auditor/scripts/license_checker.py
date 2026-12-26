@@ -7,7 +7,6 @@ into risk categories, detects license conflicts, and generates compliance
 reports with actionable recommendations for legal risk management.
 
 Author: Claude Skills Engineering Team
-License: MIT
 """
 
 import json

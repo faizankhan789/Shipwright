@@ -40,7 +40,7 @@ Produces:
 jadx -d output-dir library.jar
 ```
 
-Useful for analyzing third-party libraries bundled within an APK.
+Useful for analyzing external libraries bundled within an APK.
 
 ### AAR (Android Archive)
 

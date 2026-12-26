@@ -361,7 +361,7 @@ MANUAL_CHECKS = [
     CheckDef("DEPLOY-05",  "Rollback plan exists",                            Severity.HIGH,     "DEPLOY"),
     CheckDef("DEPLOY-06",  "Staging test passed before production",           Severity.HIGH,     "DEPLOY"),
     CheckDef("AI-07",      "Agent permissions scoped (no unrestricted access)", Severity.HIGH,   "AI", stack="ai"),
-    CheckDef("AI-08",      "No sensitive data sent to third-party LLMs without consent", Severity.HIGH, "AI", stack="ai"),
+    CheckDef("AI-08",      "No sensitive data sent to external LLMs without consent", Severity.HIGH, "AI", stack="ai"),
     CheckDef("FE-04",      "Responsive design tested on mobile",              Severity.HIGH,     "FE", stack="web"),
     CheckDef("OBS-05",     "Uptime monitoring configured",                    Severity.HIGH,     "OBS"),
 ]

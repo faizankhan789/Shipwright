@@ -8,7 +8,6 @@ constraint violations, and generates migration scripts suggestions.
 
 Author: Migration Architect Skill
 Version: 1.0.0
-License: MIT
 """
 
 import json

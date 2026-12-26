@@ -1,14 +1,13 @@
 ---
 name: "helm-chart-builder"
 description: "Helm chart development agent skill and plugin for Claude Code, Codex, Gemini CLI, Cursor, OpenClaw — chart scaffolding, values design, template patterns, dependency management, security hardening, and chart testing. Use when: user wants to create or improve Helm charts, design values.yaml files, implement template helpers, audit chart security (RBAC, network policies, pod security), manage subcharts, or run helm lint/test."
-license: MIT
 metadata:
   version: 1.0.0
   category: engineering
   updated: 2026-03-15
 ---
 
-> **Vendored into Shipwright.** `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
+> `<shipwright>` below means the absolute path of the shipwright skill folder. Shipwright's precedence rules (`<shipwright>/library/ROUTING.md`) apply: use this guide's technique inside the current Shipwright phase, not its own workflow.
 
 
 # Helm Chart Builder
@@ -420,28 +419,6 @@ Flag these without being asked:
 - **Secrets in values.yaml defaults** → Remove them. Use placeholders with comments explaining how to provide secrets.
 - **No liveness/readiness probes** → Add them. Kubernetes needs to know if the pod is healthy.
 - **Missing app.kubernetes.io labels** → Add via _helpers.tpl. Required for proper resource tracking.
-
----
-
-## Installation
-
-### One-liner (any tool)
-```bash
-git clone https://github.com/alirezarezvani/claude-skills.git
-cp -r claude-skills/engineering/helm-chart-builder ~/.claude/skills/
-```
-
-### Multi-tool install
-```bash
-./scripts/convert.sh --skill helm-chart-builder --tool codex|gemini|cursor|windsurf|openclaw
-```
-
-### OpenClaw
-```bash
-clawhub install cs-helm-chart-builder
-```
-
----
 
 ## Related Skills
 

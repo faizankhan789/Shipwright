@@ -254,7 +254,7 @@ class ProductsViewModel : ViewModel() {
 }
 ```
 
-**Option 2: AutoDispose (third-party, requires base ViewModel)**
+**Option 2: AutoDispose (external, requires base ViewModel)**
 
 ```kotlin
 dependencies {
@@ -790,7 +790,7 @@ Verification:
 Build and supply chain:
 
 - Bump NDK and AGP only through pairs already validated in [gradle-setup.md](gradle-setup.md) and [dependencies.md](dependencies.md); follow the page-size guide **Build** / **Compile** sections for linker flags and defaults on the active NDK line.
-- Prebuilt `.so` files from vendors: upgrade the SDK, obtain a 16 KB-aligned artifact, or drop the dependency - relinking inside the app does not fix an opaque third-party binary.
+- Prebuilt `.so` files from vendors: upgrade the SDK, obtain a 16 KB-aligned artifact, or drop the dependency - relinking inside the app does not fix an opaque external binary.
 
 ### Launcher `Activity` soft input (IME baseline)
 

@@ -16,7 +16,7 @@ A Claude Code plugin where a script, not a promise, decides when work is done.</
   <img alt="Platforms: macOS and Linux tested, Windows engine and core workflow tested under Wine" src="https://img.shields.io/badge/macOS%20%7C%20Linux%20%7C%20Windows-tested%20(Windows%3A%20under%20Wine)-64748b">
 </p>
 
-**Shipwright** is a free, open-source Claude Code plugin for test-driven development (TDD), root-cause debugging and independent AI code review. It packs one skill, 17 subagents, four hooks and 173 guides vendored from other Claude Code skills, and a script that refuses to mark work done until the evidence is on record: a failing test run for features and bug fixes, fresh passing checks, and a verdict on every logged review finding. Website: [faizankhan789.github.io/Shipwright](https://faizankhan789.github.io/Shipwright/)
+**Shipwright** is a free, open-source Claude Code plugin for test-driven development (TDD), root-cause debugging and independent AI code review. It packs one skill, 17 subagents, four hooks and 173 guides that work like Claude Code skills, and a script that refuses to mark work done until the evidence is on record: a failing test run for features and bug fixes, fresh passing checks, and a verdict on every logged review finding. Website: [faizankhan789.github.io/Shipwright](https://faizankhan789.github.io/Shipwright/)
 
 <p align="center">
   <a href="#install"><b>Install</b></a> ·
@@ -390,7 +390,7 @@ These check that the plugin itself triggers, routes and gates correctly. They ar
 | Stays silent when it should | 40 of 40 |
 | Right guide chosen (model, index and shortlist) | 132 of 136 |
 | Every guide reachable by context | 173 of 173 |
-| Test suite | 108 tests pass on macOS and Linux |
+| Test suite | 109 tests pass on macOS and Linux |
 
 <details>
 <summary><b>Platform support</b></summary>
@@ -485,9 +485,3 @@ tests/               test suite
 ```
 
 </details>
-
-## License
-
-Shipwright is released under the **MIT License** (see [LICENSE](LICENSE)). Use it, change it and share it freely, keeping the copyright notice.
-
-The four document guides (`docx`, `pdf`, `pptx`, `xlsx`) are third-party material and stay under Apache-2.0, with the license text in each guide's folder (`skills/shipwright/library/shipwright_documents/`).
