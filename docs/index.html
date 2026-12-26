@@ -282,7 +282,7 @@ html:not(.faq-on) .qs { max-width: 70ch; }
 .link-arrow { text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; min-height: 48px; gap: 0.4rem; }
 .link-arrow span { transition: transform 180ms var(--ease-out); }
 .link-arrow:hover span { transform: translateX(4px); }
-.copy-status { font-size: var(--s-small); color: var(--muted); min-height: 1.4em; margin-top: 0.5rem; }
+.copy-status { font-size: var(--s-small); line-height: 1.5; min-height: 1.5em; color: var(--muted); margin-top: 0.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* header */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1.5rem; padding-block: 1.25rem; }
@@ -471,7 +471,7 @@ span.q { color: var(--ink); cursor: default; }
   .foot .right { justify-self: start; }
 }
 @media (max-width: 360px) {
-  .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: 0.5rem; }
+  .btn { flex: 0 1 auto; max-width: 100%; white-space: normal; text-align: center; line-height: 1.2; padding-block: 0.5rem; }
 }
 @media (max-width: 600px) {
   .call { flex-direction: column; align-items: stretch; }
@@ -479,7 +479,8 @@ span.q { color: var(--ink); cursor: default; }
   .top-actions { display: none; }
   .top nav ul { gap: 0 1rem; font-size: var(--s-small); }
   .seg button { padding: 0.35em 0.45em; }
-  .term-bar > span { white-space: normal; }
+  .term-bar { flex-wrap: wrap; }
+  .term-bar > span { white-space: normal; text-overflow: clip; flex: 1 1 11rem; }
 }
 </style>
 </head>
@@ -514,7 +515,7 @@ span.q { color: var(--ink); cursor: default; }
       <p class="hero-cmd"><code>/plugin install shipwright --marketplace faizankhan789/Shipwright</code></p>
       <p class="copy-status" role="status"></p>
       <div class="hero-mark">
-        <img src="logo-240.png" alt="Shipwright logo: a sailing ship with a code bracket on its hull under a gold star" width="240" height="202">
+        <img src="logo-240.png" alt="Shipwright logo: a sailing ship with a code bracket on its hull under a gold star" width="240" height="202" loading="lazy">
         <p class="muted">Free and open source. Version 1.2.0, for Claude Code 2.1.275+ and Python&nbsp;3.9+.</p>
       </div>
     </div>
@@ -630,7 +631,7 @@ span.q { color: var(--ink); cursor: default; }
       <h2 id="req-title" data-rise><span>Five kinds of request.</span> Five different paths.</h2>
     </div>
     <div class="req-body">
-      <div class="tabs" aria-label="Requests" hidden>
+      <div class="tabs" hidden>
         <button class="tab" type="button" id="t-fix" aria-controls="p-fix">Fix a bug<small>size S</small></button>
         <button class="tab" type="button" id="t-feature" aria-controls="p-feature">Add a feature<small>size M</small></button>
         <button class="tab" type="button" id="t-product" aria-controls="p-product">Build a product<small>size L</small></button>
@@ -777,26 +778,28 @@ span.q { color: var(--ink); cursor: default; }
       btn.dataset.label = btn.textContent;
       var timer;
       function clearAll() { statuses.forEach(function (s) { s.textContent = ""; }); }
+      // puts the button back to its own label, width and name
+      function restore() {
+        btn.textContent = btn.dataset.label; btn.style.minWidth = "";
+        if (name) btn.setAttribute("aria-label", name);
+      }
+      // messages stay on one line, so the status line never changes height
       function fallback() {
         var target = scope.querySelector("code");
         var range = document.createRange(); range.selectNodeContents(target);
         var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
-        clearAll();
-        announce(status, "Copying is blocked here, so the command is selected. Copy it with your keyboard or the copy menu.");
-        clearTimeout(timer);
+        clearTimeout(timer); restore(); clearAll();
+        announce(status, "Blocked. Command selected.");
         timer = setTimeout(function () { status.textContent = ""; }, 10000);
       }
       function done() {
+        clearTimeout(timer);
         btn.style.minWidth = btn.offsetWidth + "px";
         btn.textContent = "Copied";
         if (name) btn.setAttribute("aria-label", "Copied");
         clearAll();
-        announce(status, "Copied. Paste it into Claude Code and restart it.");
-        clearTimeout(timer);
-        timer = setTimeout(function () {
-          btn.textContent = btn.dataset.label; btn.style.minWidth = ""; status.textContent = "";
-          if (name) btn.setAttribute("aria-label", name);
-        }, 4000);
+        announce(status, "Copied. Paste in Claude Code.");
+        timer = setTimeout(function () { restore(); status.textContent = ""; }, 4000);
       }
       btn.addEventListener("click", function () {
         var text = btn.getAttribute("data-copy");
@@ -878,7 +881,7 @@ span.q { color: var(--ink); cursor: default; }
       });
     });
     // visible changes last
-    tablist.setAttribute("role", "tablist");
+    tablist.setAttribute("role", "tablist"); tablist.setAttribute("aria-label", "Requests");
     tabs.forEach(function (t, i) {
       t.setAttribute("role", "tab");
       panels[i].setAttribute("role", "tabpanel"); panels[i].setAttribute("aria-labelledby", t.id); panels[i].tabIndex = 0;
@@ -906,22 +909,26 @@ span.q { color: var(--ink); cursor: default; }
     });
     function answer(q) { return document.getElementById(q.getAttribute("aria-controls")); }
     function open(q) { return q.getAttribute("aria-expanded") === "true"; }
+    var chosen = false; // the reader has picked a question (the first one is only a default)
+    function set(q, on) { q.setAttribute("aria-expanded", String(on)); q.closest("li").classList.toggle("open", on); }
+    // wide screens: exactly one question is picked and drawn in the pane
     function pick(q) {
-      qs.forEach(function (o) { var on = o === q; o.setAttribute("aria-expanded", String(on)); o.closest("li").classList.toggle("open", on); });
+      qs.forEach(function (o) { set(o, o === q); });
       pane.style.opacity = 0;
       setTimeout(function () { pane.textContent = answer(q).textContent; pane.style.opacity = 1; }, reduce ? 0 : 150);
     }
+    // phones: each answer opens and closes on its own, so opening one never moves the question tapped
     qs.forEach(function (q) {
       q.addEventListener("click", function () {
-        if (!wide() && open(q)) { q.setAttribute("aria-expanded", "false"); q.closest("li").classList.remove("open"); return; }
-        pick(q);
-        // on phones the answer that closed above may pull this question up: keep it in view
-        if (!wide()) q.scrollIntoView({ block: "nearest" });
+        chosen = true;
+        if (wide()) pick(q); else set(q, !open(q));
       });
-      q.addEventListener("focus", function () { if (wide()) pick(q); });
     });
-    // the pane always shows the expanded question; on wide screens one is always expanded
-    function sync() { if (wide() && !qs.some(open)) pick(qs[0]); }
+    function sync() {
+      var shown = qs.filter(open);
+      if (wide()) { if (!shown.length) chosen = false; pick(shown[0] || qs[0]); }
+      else if (!chosen) qs.forEach(function (o) { set(o, false); });
+    }
     // visible changes last
     pairs.forEach(function (pair, i) { pair[0].parentNode.replaceChild(qs[i], pair[0]); });
     onBreakpoint(sync);

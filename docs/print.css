@@ -14,7 +14,7 @@ body *, body { color: #000 !important; }
 .gate, .mode { padding: 0.75rem 0 !important; }
 .call { border: 1px solid #000 !important; padding: 0.5rem 0.75rem !important; }
 .term { border: 1px solid #000 !important; }
-.term, .call, .steps li, .gate, .qs li, .lenses li { break-inside: avoid; }
+.call, .steps li, .gate, .qs li, .lenses li { break-inside: avoid; }
 h1, h2, h3 { break-after: avoid; }
 .plate img { height: auto !important; max-height: 40vh !important; width: auto !important; max-width: 100% !important; filter: none !important; }
 .hero-actions a[href^="http"]::after, .foot a[href^="http"]::after, .credits a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
@@ -22,3 +22,5 @@ button.q::after { content: none !important; }
 .steps li, .tab, .gate-in { min-height: 0 !important; padding-block: 0.2rem !important; }
 .exchange + .exchange { margin-top: 1.5rem !important; }
 .calls h2 { margin-bottom: 1rem !important; }
+.link-arrow { display: inline !important; }
+a[href^="http"]::after { overflow-wrap: anywhere; }

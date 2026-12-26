@@ -1491,18 +1491,33 @@ class SkillStructureTest(unittest.TestCase):
                     "html:not(.mode-on) .seg", "html:not(.tabs-on) .tabs", "html:not(.tabs-on) .req-body",
                     "html:not(.faq-on) .faq-grid"):
             self.assertTrue(sel in style, f"missing rule: {sel}")
-        self.assertTrue('<div class="tabs" aria-label="Requests" hidden>' in page, "tabs must start hidden")
+        self.assertTrue('<div class="tabs" hidden>' in page, "tabs must start hidden")
+        # no aria-label on an element without a role in the static page (the script adds tablist and its label)
+        static = page.split("<script>\n(function")[0]
+        self.assertNotRegex(static, r'<div(?![^>]*\brole=)[^>]*\baria-label=')
         # print shows every answer, panel and step, and loads the lazy pictures first
         printed = (docs / "print.css").read_text(encoding="utf-8")
         for sel in (".a { display: block !important", ".panel[hidden], .mode-text p[hidden] { display: block !important",
                     ".term .step.later { display: inline !important", ".panel + .panel { margin-top", "break-inside: avoid",
-                    "color-scheme: light !important", "html { background: #fff !important"):
+                    "color-scheme: light !important", "html { background: #fff !important",
+                    ".link-arrow { display: inline !important"):
             self.assertTrue(sel in printed, f"print.css lacks {sel}")
         self.assertRegex(script, r'beforeprint[^;]+;?[\s\S]{0,200}loading = "eager"')
         # screen readers: list roles survive list-style none, and +/- markers are not read
         for cls in ("steps", "lenses", "qs"):
             self.assertNotRegex(page, rf'<(?:ol|ul) class="{cls}">')
         self.assertNotRegex(style, r'::after \{ content: "(?:\+|\\2212)";(?! content)')
+        # copy feedback: a blocked copy also puts the button back; each message fits one line, so clearing
+        # it never moves the page; the status line reserves that one line
+        copy_part = script.split('part("copy"')[1].split("part(")[0]
+        self.assertRegex(copy_part, r"function fallback\(\) \{[^}]*restore\(\)")
+        for msg in re.findall(r'announce\(status, "([^"]+)"\)', copy_part):
+            self.assertLessEqual(len(msg), 34, msg)
+        self.assertIn(".copy-status { font-size: var(--s-small); line-height: 1.5; min-height: 1.5em;", style)
+        # wide-screen FAQ: focus does not pick a question; phones can open several answers, so none jumps
+        faq_part = script.split('part("faq"')[1].split('part("rise"')[0]
+        self.assertNotIn('addEventListener("focus"', faq_part)
+        self.assertNotIn("scrollIntoView", faq_part)
         # rules that only make sense once a widget works are keyed to its class, not to .js
         self.assertNotRegex(style, r"\.js \.panel|(?<!-on )button\.q::after")
         # without JavaScript there are no dead controls: the script adds buttons and tab roles itself
